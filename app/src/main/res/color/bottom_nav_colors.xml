@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- code yg ditambahkan: warna menu yang dipilih -->
+    <item
+        android:color="#16833B"
+        android:state_checked="true" />
+
+    <!-- Warna menu yang tidak dipilih -->
+    <item android:color="#465348" />
+
+</selector>

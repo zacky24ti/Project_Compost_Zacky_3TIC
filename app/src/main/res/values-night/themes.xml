@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Style Bottom Navigation tanpa background item -->
+    <style name="BottomNavigationViewNoIndicator"
+        parent="Widget.MaterialComponents.BottomNavigationView">
+
+        <item name="itemBackground">@android:color/transparent</item>
+
+    </style>
+
+    <!-- Base application theme -->
+    <style name="Base.Theme.Zacky_3TIC"
+        parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Customize your dark theme here. -->
+        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+
+    </style>
+
+</resources>
