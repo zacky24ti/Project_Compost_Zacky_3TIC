@@ -29,7 +29,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Home.DetailActivity"
+            android:name=".Home.BuatActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Home.MonitoringActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

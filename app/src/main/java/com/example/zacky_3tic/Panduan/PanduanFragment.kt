@@ -1,27 +1,29 @@
-package com.example.zacky_3tic.More
+package com.example.zacky_3tic.Panduan
 
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.SimpleAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.MenuHost
+import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
-import com.example.zacky_3tic.databinding.FragmentMoreBinding
+import androidx.lifecycle.Lifecycle
+import com.example.zacky_3tic.R
+import com.example.zacky_3tic.databinding.FragmentPanduanBinding
 
-class MoreFragment : Fragment() {
+class PanduanFragment : Fragment() {
 
-    private var _binding: FragmentMoreBinding? = null
+    private var _binding: FragmentPanduanBinding? = null
     private val binding get() = _binding!!
 
-    // code yg ditambahkan: data panduan kompos beserta tautan web
-
-    // code yg ditambahkan: data panduan kompos beserta tautan web
-
-    // code yg ditambahkan: 12 data panduan kompos beserta tautan web
     private val dataPanduan = listOf(
         mapOf(
             "title" to "Cara Membuat Kompos di Rumah",
@@ -77,48 +79,58 @@ class MoreFragment : Fragment() {
             "title" to "Mengenali Kompos yang Matang",
             "desc" to "Pelajari ciri-ciri umum kompos yang sudah siap digunakan.",
             "url" to "https://www.youtube.com/watch?v=kwajGch9cKA"
-        ),
-        mapOf(
-            "title" to "Menggunakan Kompos untuk Tanaman",
-            "desc" to "Pelajari pemanfaatan kompos untuk mendukung pertumbuhan tanaman.",
-            "url" to "https://keslan.kemkes.go.id/view_artikel/1977/yuk-membuat-kompos-sederhana-di-rumah"
         )
     )
-
-
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        // code yg ditambahkan: membuat binding
-        _binding = FragmentMoreBinding.inflate(inflater, container, false)
+        _binding = FragmentPanduanBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Mengatur Toolbar
         (requireActivity() as AppCompatActivity)
             .setSupportActionBar(binding.toolbar)
 
         (requireActivity() as AppCompatActivity)
             .supportActionBar?.title = "Panduan Kompos"
 
-        // code yg ditambahkan: menampilkan daftar panduan
+        val menuHost: MenuHost = requireActivity()
+        menuHost.addMenuProvider(object : MenuProvider {
+            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                menuInflater.inflate(R.menu.main_menu, menu)
+            }
+
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return when (menuItem.itemId) {
+                    R.id.action_search -> {
+                        Toast.makeText(requireContext(), "Search Clicked", Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    R.id.action_settings -> {
+                        Toast.makeText(requireContext(), "Settings Clicked", Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    else -> false
+                }
+            }
+        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
+
         val adapter = SimpleAdapter(
             requireContext(),
             dataPanduan,
-            android.R.layout.simple_list_item_2,
+            R.layout.item_panduan,
             arrayOf("title", "desc"),
-            intArrayOf(android.R.id.text1, android.R.id.text2)
+            intArrayOf(R.id.textTitle, R.id.textDesc)
         )
 
         binding.listViewItems.adapter = adapter
 
-        // code yg ditambahkan: membuka halaman web saat panduan dipilih
         binding.listViewItems.setOnItemClickListener { _, _, position, _ ->
             val url = dataPanduan[position]["url"]
 
@@ -134,7 +146,6 @@ class MoreFragment : Fragment() {
         }
     }
 
-    // code yg ditambahkan: fungsi untuk membuka panduan melalui browser
     private fun bukaWeb(url: String) {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
 
@@ -151,7 +162,6 @@ class MoreFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        // code yg ditambahkan: membersihkan binding
         _binding = null
     }
 }

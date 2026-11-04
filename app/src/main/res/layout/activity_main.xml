@@ -112,13 +112,13 @@
         android:layout_marginTop="8dp" />
 
 
-    <!--        <Button-->
-    <!--            android:id="@+id/btnSnackBar"-->
-    <!--            android:layout_width="wrap_content"-->
-    <!--            android:layout_height="wrap_content"-->
-    <!--            android:backgroundTint="#E7D2A4"-->
-    <!--            android:text="Snack Bar"-->
-    <!--            tools:layout_editor_absoluteX="283dp"-->
-    <!--            tools:layout_editor_absoluteY="597dp" />-->
+<!--            <Button-->
+<!--                android:id="@+id/btnSnackBar"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:backgroundTint="#E7D2A4"-->
+<!--                android:text="Snack Bar"-->
+<!--                tools:layout_editor_absoluteX="283dp"-->
+<!--                tools:layout_editor_absoluteY="597dp" />-->
 
     </androidx.constraintlayout.widget.ConstraintLayout>

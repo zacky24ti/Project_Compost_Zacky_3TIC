@@ -7,8 +7,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.zacky_3tic.Home.HomeFragment
-import com.example.zacky_3tic.Message.MessageFragment
-import com.example.zacky_3tic.More.MoreFragment
+import com.example.zacky_3tic.Panduan.PanduanFragment
+import com.example.zacky_3tic.Profil.ProfilFragment
+import com.example.zacky_3tic.Riwayat.RiwayatFragment
 import com.example.zacky_3tic.databinding.ActivityBaseBinding
 
 class BaseActivity : AppCompatActivity() {
@@ -37,11 +38,15 @@ class BaseActivity : AppCompatActivity() {
                     true
                 }
                 R.id.riwayat -> {
-                    replaceFragment(MessageFragment())
+                    replaceFragment(RiwayatFragment())
                     true
                 }
                 R.id.panduan -> {
-                    replaceFragment(MoreFragment())
+                    replaceFragment(PanduanFragment())
+                    true
+                }
+                R.id.profil -> {
+                    replaceFragment(ProfilFragment())
                     true
                 }
                 else -> false

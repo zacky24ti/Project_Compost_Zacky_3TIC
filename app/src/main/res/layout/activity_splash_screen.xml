@@ -8,7 +8,7 @@
     android:background="@drawable/background"
     tools:context=".SplashScreenActivity"
     tools:layout_editor_absoluteX="0dp"
-    tools:layout_editor_absoluteY="16dp">zz
+    tools:layout_editor_absoluteY="16dp">
 
     <TextView
         android:id="@+id/textView4"
@@ -53,4 +53,19 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
+
+    <ProgressBar
+        android:id="@+id/progressBar2"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="79dp"
+        android:layout_height="94dp"
+        android:layout_marginStart="181dp"
+        android:layout_marginEnd="182dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.483"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.442" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

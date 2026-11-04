@@ -16,4 +16,20 @@
         android:icon="@android:drawable/ic_menu_preferences"
         app:showAsAction="never" />
 
+    <item
+        android:id="@+id/home"
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
+    <item
+        android:id="@+id/monitoring"
+        android:icon="@drawable/ic_monitoring"
+        android:title="Monitoring" />
+    <item
+        android:id="@+id/panduan"
+        android:icon="@drawable/ic_panduan"
+        android:title="Panduan" />
+    <item
+        android:id="@+id/profil"
+        android:icon="@drawable/ic_panduan"
+        android:title="Profil" />
 </menu>

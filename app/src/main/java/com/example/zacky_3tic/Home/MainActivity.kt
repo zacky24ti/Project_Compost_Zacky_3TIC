@@ -48,8 +48,7 @@ class MainActivity : AppCompatActivity() {
         binding.textViewNama.text = nama
 
         binding.btnDetail.setOnClickListener {
-            val intent = Intent(this@MainActivity, DetailActivity::class.java)
-            intent.putExtra("judul", "♻️ Zero Waste Project")
+            val intent = Intent(this@MainActivity, BuatActivity::class.java)
             startActivity(intent)
         }
 

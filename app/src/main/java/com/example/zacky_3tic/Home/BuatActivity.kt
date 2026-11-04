@@ -6,17 +6,17 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.zacky_3tic.R
-import com.example.zacky_3tic.databinding.ActivityDetailBinding
+import com.example.zacky_3tic.databinding.ActivityBuatBinding
 
-class DetailActivity : AppCompatActivity() {
+class BuatActivity :AppCompatActivity() {
 
-    private lateinit var binding: ActivityDetailBinding
+    private lateinit var binding: ActivityBuatBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        binding = ActivityDetailBinding.inflate(layoutInflater)
+        binding = ActivityBuatBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -30,16 +30,17 @@ class DetailActivity : AppCompatActivity() {
             insets
         }
 
-        // code yg ditambahkan
-        setSupportActionBar(binding.toolbarDetail)
+        setSupportActionBar(binding.toolbarBuat)
         supportActionBar?.apply {
-            title = "Detail Kompos"
-            subtitle = "Panduan Membuat Kompos"
+            title = "Buat Kompos"
             setDisplayHomeAsUpEnabled(true)
+        }
+
+        binding.btnMulaiKompos.setOnClickListener {
+            finish()
         }
     }
 
-    // code yg ditambahkan - tombol kembali pada Toolbar
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true

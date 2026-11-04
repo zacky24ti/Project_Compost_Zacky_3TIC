@@ -1,17 +1,20 @@
-
 package com.example.zacky_3tic.Home
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AlertDialog
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.MenuHost
+import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
-//import com.example.zacky_3tic.DetailActivity
-import com.example.zacky_3tic.LoginActivity
+import androidx.lifecycle.Lifecycle
 import com.example.zacky_3tic.R
 import com.example.zacky_3tic.databinding.FragmentHomeBinding
 
@@ -24,7 +27,6 @@ class HomeFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        // code yg ditambahkan - membuat binding
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -32,64 +34,55 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // code yg ditambahkan - mengatur Toolbar
+        // Mengatur Toolbar dengan warna putih
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
         (requireActivity() as AppCompatActivity).supportActionBar?.apply {
             title = "COMPOST"
-            subtitle = "Selamat Datang!"
             setDisplayHomeAsUpEnabled(false)
         }
 
-        // code yg ditambahkan - mengambil username
+        val menuHost: MenuHost = requireActivity()
+        menuHost.addMenuProvider(object : MenuProvider {
+            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                menuInflater.inflate(R.menu.main_menu, menu)
+            }
+
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return when (menuItem.itemId) {
+                    R.id.action_search -> {
+                        Toast.makeText(requireContext(), "Search Clicked", Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    R.id.action_settings -> {
+                        Toast.makeText(requireContext(), "Settings Clicked", Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    else -> false
+                }
+            }
+        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
+
+        // Mengambil username dari SharedPreferences
         val sharedPref = requireActivity().getSharedPreferences(
             "user_pref",
-            android.content.Context.MODE_PRIVATE
+            Context.MODE_PRIVATE
         )
         val nama = sharedPref.getString("username", "Pengguna")
-        binding.textViewNama.text = nama
+        binding.textViewGreetingTitle.text = "Selamat Datang, $nama"
 
-        // code yg ditambahkan - tombol Detail
-        binding.btnDetail.setOnClickListener {
-            val intent = Intent(requireContext(), DetailActivity::class.java)
-            intent.putExtra("judul", "COMPOST")
+        // Buka Monitoring -> MonitoringActivity
+        binding.tvBukaMonitoring.setOnClickListener {
+            val intent = Intent(requireContext(), MonitoringActivity::class.java)
             startActivity(intent)
         }
 
-
-        // code yg ditambahkan - tombol Logout
-        binding.btnLogout.setOnClickListener {
-            val sharedPref = requireContext().getSharedPreferences(
-                "user_pref",
-                Context.MODE_PRIVATE
-            )
-
-            AlertDialog.Builder(requireContext())
-                .setTitle("Logout")
-                .setMessage("Apakah Anda yakin ingin keluar?")
-                .setPositiveButton("Ya") { dialog, _ ->
-                    // code yg ditambahkan - menghapus status login
-                    sharedPref.edit().clear().apply()
-                    dialog.dismiss()
-
-                    // code yg ditambahkan - kembali ke Login dan membersihkan back stack
-                    val intent = Intent(
-                        requireContext(),
-                        LoginActivity::class.java
-                    )
-                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                            Intent.FLAG_ACTIVITY_CLEAR_TASK
-
-                    startActivity(intent)
-                }
-                .setNegativeButton("Batal") { dialog, _ ->
-                    dialog.dismiss()
-                }
-                .show()
+        // Tombol Buat Kompos Baru -> BuatActivity
+        binding.btnBuatKomposBaru.setOnClickListener {
+            val intent = Intent(requireContext(), BuatActivity::class.java)
+            startActivity(intent)
         }
-
     }
 
-    // code yg ditambahkan - membersihkan binding
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
