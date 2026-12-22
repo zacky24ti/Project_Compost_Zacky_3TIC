@@ -1,34 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5FFFE"
+    android:background="#F4F7F4"
+    android:animateLayoutChanges="true"
     tools:context=".Profil.ProfilFragment">
 
-    <!-- AppBar -->
-    <com.google.android.material.appbar.AppBarLayout
+    <!-- Background Header Wave -->
+    <View
+        android:id="@+id/background_header"
+        android:layout_width="0dp"
+        android:layout_height="75dp"
+        android:background="@drawable/bg_header_wave"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#FFFFFF">
-
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="#FFFFFF"
-            app:titleTextColor="#16833B"
-            app:title="Profil"
-            app:layout_scrollFlags="enterAlways" />
-
-    </com.google.android.material.appbar.AppBarLayout>
+        android:layout_height="50dp"
+        android:background="@android:color/transparent"
+        app:title="Profil Pengguna"
+        app:titleTextColor="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/background_header"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -36,51 +45,78 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Card 1: Profile Header -->
+            <!-- Card 1: Profile Header Pass -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:backgroundTint="#FFFFFF"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="#E0E0E0">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#81C784">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingVertical="24dp">
+                    android:paddingVertical="26dp">
 
-                    <!-- Avatar Initial Circle -->
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="80dp"
-                        android:layout_height="80dp"
-                        app:cardBackgroundColor="#D4EDDA"
-                        app:cardCornerRadius="40dp"
-                        app:cardElevation="0dp">
+                    <!-- Avatar Initial Circle dengan double ring border -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardAvatar"
+                        android:layout_width="88dp"
+                        android:layout_height="88dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#E8F5E9"
+                        app:cardCornerRadius="44dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="3dp"
+                        app:strokeColor="#16833B">
 
-                        <TextView
-                            android:id="@+id/tvAvatarInitial"
+                        <FrameLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center"
-                            android:text="B"
-                            android:textColor="#155724"
-                            android:textSize="32sp"
-                            android:textStyle="bold" />
-                    </androidx.cardview.widget.CardView>
+                            android:layout_height="match_parent">
+
+                            <TextView
+                                android:id="@+id/tvAvatarInitial"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:fontFamily="@font/spacegrostekbold"
+                                android:gravity="center"
+                                android:text="B"
+                                android:textColor="#16833B"
+                                android:textSize="36sp" />
+
+                            <ImageView
+                                android:id="@+id/imgAvatarPhoto"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:scaleType="centerCrop"
+                                android:visibility="gone"
+                                android:contentDescription="Foto Profil" />
+                        </FrameLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
                     <TextView
                         android:id="@+id/textViewNamaProfil"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/spacegrostekbold"
                         android:text="Budi Santoso"
-                        android:textColor="@color/black"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:textColor="#1B3B2B"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/spacegrostekmedium"
+                        android:text="Penggiat Zero Waste &amp; Kompos Mandiri"
+                        android:textColor="#16833B"
+                        android:textSize="13sp" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -89,12 +125,13 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"
+                android:fontFamily="@font/spacegrostekbold"
                 android:text="RINGKASAN AKTIVITAS"
-                android:textColor="#666666"
+                android:textColor="#16833B"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:letterSpacing="0.08" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -105,19 +142,19 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:backgroundTint="#FFFFFF"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
                     app:strokeWidth="1dp"
-                    app:strokeColor="#E0E0E0">
+                    app:strokeColor="#C8E6C9">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp">
+                        android:padding="16dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -126,8 +163,10 @@
                             android:orientation="horizontal">
 
                             <ImageView
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:background="#E8F5E9"
+                                android:padding="4dp"
                                 app:srcCompat="@android:drawable/ic_menu_agenda"
                                 app:tint="#16833B"
                                 android:contentDescription="Kompos Selesai" />
@@ -135,20 +174,21 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
+                                android:layout_marginStart="8dp"
+                                android:fontFamily="@font/spacegrostekmedium"
                                 android:text="Kompos Selesai"
-                                android:textColor="#666666"
+                                android:textColor="#66706B"
                                 android:textSize="12sp" />
                         </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/spacegrostekbold"
                             android:text="3 Batch"
-                            android:textColor="@color/black"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
+                            android:textColor="#1B3B2B"
+                            android:textSize="19sp" />
 
                         <ProgressBar
                             style="?android:attr/progressBarStyleHorizontal"
@@ -164,19 +204,19 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
                     android:backgroundTint="#FFFFFF"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
                     app:strokeWidth="1dp"
-                    app:strokeColor="#E0E0E0">
+                    app:strokeColor="#C8E6C9">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp">
+                        android:padding="16dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -185,8 +225,10 @@
                             android:orientation="horizontal">
 
                             <ImageView
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:background="#E8F5E9"
+                                android:padding="4dp"
                                 app:srcCompat="@android:drawable/ic_menu_rotate"
                                 app:tint="#16833B"
                                 android:contentDescription="Sampah Terolah" />
@@ -194,20 +236,21 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
+                                android:layout_marginStart="8dp"
+                                android:fontFamily="@font/spacegrostekmedium"
                                 android:text="Sampah Terolah"
-                                android:textColor="#666666"
+                                android:textColor="#66706B"
                                 android:textSize="12sp" />
                         </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/spacegrostekbold"
                             android:text="10.5 kg"
-                            android:textColor="@color/black"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
+                            android:textColor="#1B3B2B"
+                            android:textSize="19sp" />
 
                         <ProgressBar
                             style="?android:attr/progressBarStyleHorizontal"
@@ -225,21 +268,22 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"
+                android:fontFamily="@font/spacegrostekbold"
                 android:text="PENGATURAN &amp; INFORMASI"
-                android:textColor="#666666"
+                android:textColor="#16833B"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:letterSpacing="0.08" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:backgroundTint="#FFFFFF"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="#E0E0E0">
+                app:cardCornerRadius="18dp"
+                app:cardElevation="3dp"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#81C784">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -249,17 +293,22 @@
 
                     <!-- Item 1: Edit Profil -->
                     <LinearLayout
+                        android:id="@+id/btnEditProfil"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="16dp"
-                        android:paddingVertical="12dp">
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="14dp">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="#E8F5E9"
+                            android:padding="6dp"
                             app:srcCompat="@android:drawable/ic_menu_manage"
                             app:tint="#16833B"
                             android:contentDescription="Edit Profil" />
@@ -269,37 +318,44 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
                             android:layout_weight="1"
+                            android:fontFamily="@font/spacegrosteksemibold"
                             android:text="Edit Profil"
-                            android:textColor="@color/black"
+                            android:textColor="#1B3B2B"
                             android:textSize="14sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/spacegrostekbold"
                             android:text=">"
-                            android:textColor="#666666"
-                            android:textSize="16sp" />
+                            android:textColor="#16833B"
+                            android:textSize="17sp" />
                     </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginHorizontal="16dp"
-                        android:background="#E0E0E0" />
+                        android:layout_marginHorizontal="18dp"
+                        android:background="#F0F0F0" />
 
                     <!-- Item 2: Notifikasi & Pengingat Perawatan -->
                     <LinearLayout
+                        android:id="@+id/btnNotifikasi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="16dp"
-                        android:paddingVertical="12dp">
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="14dp">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="#E8F5E9"
+                            android:padding="6dp"
                             app:srcCompat="@android:drawable/ic_menu_info_details"
                             app:tint="#16833B"
                             android:contentDescription="Notifikasi" />
@@ -309,37 +365,44 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
                             android:layout_weight="1"
+                            android:fontFamily="@font/spacegrosteksemibold"
                             android:text="Notifikasi &amp; Pengingat Perawatan"
-                            android:textColor="@color/black"
+                            android:textColor="#1B3B2B"
                             android:textSize="14sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/spacegrostekbold"
                             android:text=">"
-                            android:textColor="#666666"
-                            android:textSize="16sp" />
+                            android:textColor="#16833B"
+                            android:textSize="17sp" />
                     </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginHorizontal="16dp"
-                        android:background="#E0E0E0" />
+                        android:layout_marginHorizontal="18dp"
+                        android:background="#F0F0F0" />
 
                     <!-- Item 3: Panduan Dasar Kompos -->
                     <LinearLayout
+                        android:id="@+id/btnPanduanDasar"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="16dp"
-                        android:paddingVertical="12dp">
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="14dp">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="#E8F5E9"
+                            android:padding="6dp"
                             app:srcCompat="@android:drawable/ic_menu_help"
                             app:tint="#16833B"
                             android:contentDescription="Panduan" />
@@ -349,36 +412,39 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
                             android:layout_weight="1"
+                            android:fontFamily="@font/spacegrosteksemibold"
                             android:text="Panduan Dasar Kompos"
-                            android:textColor="@color/black"
+                            android:textColor="#1B3B2B"
                             android:textSize="14sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/spacegrostekbold"
                             android:text=">"
-                            android:textColor="#666666"
-                            android:textSize="16sp" />
+                            android:textColor="#16833B"
+                            android:textSize="17sp" />
                     </LinearLayout>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Logout Button -->
-            <Button
+            <!-- Modern Soft Red Logout Button -->
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnKeluar"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="16dp"
-                android:backgroundTint="#FADBD8"
+                android:backgroundTint="#FFEBEE"
+                android:fontFamily="@font/spacegrostekbold"
                 android:text="Logout"
-                android:textColor="#C0392B"
+                android:textColor="#D32F2F"
                 android:textSize="15sp"
-                app:cornerRadius="12dp"
+                app:cornerRadius="14dp"
                 app:elevation="0dp" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

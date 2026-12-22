@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="4dp"
+    android:backgroundTint="#FFFFFF"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="1dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="#E0E0E0">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="#E8F5E9"
+                android:padding="6dp"
+                app:srcCompat="@drawable/ic_info"
+                app:tint="#16833B"
+                android:contentDescription="Icon Perawatan" />
+
+            <TextView
+                android:id="@+id/tvTanggalPerawatan"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="01 Des 2026 - 18:30" />
+
+            <ImageView
+                android:id="@+id/btnDeletePerawatan"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="4dp"
+                android:src="@drawable/ic_delete"
+                app:tint="#D32F2F"
+                android:contentDescription="Hapus Catatan" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvCatatanPerawatan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#555555"
+            android:textSize="13sp"
+            tools:text="Kompos sudah dibalik dan disiram air secukupnya." />
+
+        <TextView
+            android:id="@+id/tvTindakanKondisi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#16833B"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            tools:text="Tindakan: Pengadukan &amp; Aerasi | Kondisi: Lembap (Ideal)" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

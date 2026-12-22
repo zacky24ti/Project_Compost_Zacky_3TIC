@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Selected state (Green) -->
+    <item android:color="#16833B" android:state_selected="true" />
+    <item android:color="#16833B" android:state_checked="true" />
+    <!-- Unselected state (Gray / Muted) -->
+    <item android:color="#757575" />
+</selector>

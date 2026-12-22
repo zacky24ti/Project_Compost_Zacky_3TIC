@@ -1,35 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5FFFE"
+    android:background="#F4F7F4"
+    android:animateLayoutChanges="true"
     tools:context=".Riwayat.RiwayatFragment">
 
-    <!-- AppBar -->
-    <com.google.android.material.appbar.AppBarLayout
+    <!-- Background Header Wave -->
+    <View
+        android:id="@+id/background_header"
+        android:layout_width="0dp"
+        android:layout_height="75dp"
+        android:background="@drawable/bg_header_wave"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#FFFFFF">
-
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="#FFFFFF"
-            app:titleTextColor="#16833B"
-            app:title="Riwayat Kompos"
-            app:layout_scrollFlags="enterAlways" />
-
-    </com.google.android.material.appbar.AppBarLayout>
+        android:layout_height="50dp"
+        android:background="@android:color/transparent"
+        app:title="Riwayat Kompos"
+        app:titleTextColor="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:orientation="vertical"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        app:layout_constraintTop_toBottomOf="@id/background_header"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <!-- Subtitle / Header info -->
         <TextView
@@ -38,65 +47,143 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="12dp"
             android:paddingBottom="8dp"
-            android:text="Arsip proyek pembuatan kompos yang telah selesai."
-            android:textColor="#666666"
-            android:textSize="14sp" />
+            android:fontFamily="@font/spacegrostekregular"
+            android:text="Arsip proyek pembuatan kompos yang telah selesai dan sedang dalam proses."
+            android:textColor="#66706B"
+            android:textSize="13sp" />
 
-        <!-- Summary Card -->
+        <!-- Summary Card (Eco Dashboard Widget) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
             android:layout_marginBottom="12dp"
             android:backgroundTint="#FFFFFF"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp"
-            app:strokeWidth="1dp"
-            app:strokeColor="#E0E0E0">
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="1.5dp"
+            app:strokeColor="#81C784">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_gradient_green"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="16dp">
+                android:padding="20dp">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="#1B8A48"
+                    android:padding="10dp"
+                    app:srcCompat="@drawable/outline_calendar_month_24"
+                    app:tint="@android:color/white"
+                    android:contentDescription="Icon Summary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/textTotalTerpanen"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Total Terpanen: 26 kg"
-                        android:textColor="@color/black"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="@font/spacegrostekbold"
+                        android:text="Total Terpanen: 0 kg"
+                        android:textColor="@android:color/white"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/spacegrostekregular"
+                        android:text="Akumulasi hasil pupuk organik"
+                        android:textColor="#E0F2E9"
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/textTotalKompos"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="8 Proyek"
-                    android:textColor="#666666"
-                    android:textSize="14sp" />
+                    android:background="#FFFFFF"
+                    android:fontFamily="@font/spacegrostekbold"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="Total: 0 Kompos"
+                    android:textColor="#0D5C29"
+                    android:textSize="12sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- List View -->
-        <ListView
+        <!-- Filter Chips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:paddingHorizontal="16dp"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupFilter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleSelection="true"
+                app:selectionRequired="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSemua"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:fontFamily="@font/spacegrosteksemibold"
+                    android:text="Semua"
+                    app:chipBackgroundColor="#E8F5E9"
+                    app:chipStrokeColor="#81C784"
+                    app:chipStrokeWidth="1dp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSelesai"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/spacegrosteksemibold"
+                    android:text="Selesai"
+                    app:chipBackgroundColor="#E8F5E9"
+                    app:chipStrokeColor="#81C784"
+                    app:chipStrokeWidth="1dp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipProses"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/spacegrosteksemibold"
+                    android:text="Proses"
+                    app:chipBackgroundColor="#E8F5E9"
+                    app:chipStrokeColor="#81C784"
+                    app:chipStrokeWidth="1dp" />
+
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <!-- RecyclerView (Staggered Animation) -->
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/listRiwayatItems"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layoutAnimation="@anim/layout_animation_fall_down"
             android:background="@android:color/transparent"
-            android:divider="@android:color/transparent"
-            android:dividerHeight="8dp"
             android:clipToPadding="false"
             android:paddingHorizontal="16dp"
             android:paddingBottom="16dp" />
 
     </LinearLayout>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

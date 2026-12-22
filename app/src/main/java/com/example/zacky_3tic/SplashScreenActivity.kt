@@ -7,7 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
 import androidx.lifecycle.lifecycleScope
-import com.example.zacky_3tic.Home.MainActivity
+import com.example.zacky_3tic.Tutorial.TutorialMessageActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.example.zacky_3tic.databinding.ActivitySplashScreenBinding
@@ -30,10 +30,9 @@ class SplashScreenActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             delay(2000)
-            val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-            val isLogin = sharedPref.getBoolean("isLogin", false)
-            val target = if (isLogin) BaseActivity::class.java else LoginActivity::class.java
-            startActivity(Intent(this@SplashScreenActivity, target))
+            // Sesuai modul: setelah splash screen langsung ke Tutorial Screen
+            val intent = Intent(this@SplashScreenActivity, TutorialMessageActivity::class.java)
+            startActivity(intent)
             finish()
         }
     }

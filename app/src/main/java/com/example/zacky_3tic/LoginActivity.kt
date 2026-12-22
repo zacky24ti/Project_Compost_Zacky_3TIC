@@ -3,15 +3,12 @@ package com.example.zacky_3tic
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-//import android.widget.Button
-//import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.zacky_3tic.Home.MainActivity
 import com.example.zacky_3tic.databinding.ActivityLoginBinding
 
 class LoginActivity : AppCompatActivity() {
@@ -39,15 +36,12 @@ class LoginActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-//        val btnLogin : Button = findViewById(R.id.btnLogin)
-//        val username : EditText = findViewById(R.id.edtUsername)
-//        val password : EditText = findViewById(R.id.edtPassword)
 
         binding.btnLogin.setOnClickListener {
             val user = binding.edtUsername.text.toString()
             val pass = binding.edtPassword.text.toString()
 
-//          Validasi username dan password
+            // Validasi username dan password
             if (user.isNotEmpty() && user == pass) {
                 // Menyimpan status login
                 val editor = sharedPref.edit()
@@ -55,16 +49,13 @@ class LoginActivity : AppCompatActivity() {
                 editor.putString("username", user)
                 editor.apply()
 
+                Toast.makeText(applicationContext, "Login berhasil", Toast.LENGTH_SHORT).show()
+
                 val intent = Intent(this@LoginActivity, BaseActivity::class.java)
                 intent.putExtra("nama", user)
                 intent.putExtra("umur", 20)
                 startActivity(intent)
                 finish()
-
-                Log.d("Username: ", user)
-                //Log.d("Password: ", user)
-
-                Toast.makeText(this, "Login berhasil", Toast.LENGTH_LONG).show()
             } else {
                 AlertDialog.Builder(this)
                     .setTitle("Login Gagal")
@@ -72,7 +63,6 @@ class LoginActivity : AppCompatActivity() {
                     .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
                     .show()
             }
-
         }
     }
 }

@@ -2,4 +2,23 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Material You Eco Green Palette -->
+    <color name="m3_primary">#16833B</color>
+    <color name="m3_on_primary">#FFFFFF</color>
+    <color name="m3_primary_container">#D8F3E5</color>
+    <color name="m3_on_primary_container">#042D12</color>
+
+    <color name="m3_secondary">#2E7D32</color>
+    <color name="m3_secondary_container">#E8F5E9</color>
+    <color name="m3_on_secondary_container">#0A3812</color>
+
+    <color name="m3_tertiary_container">#FFEFE0</color>
+    <color name="m3_on_tertiary_container">#3E1F00</color>
+
+    <color name="m3_surface">#F6FAF6</color>
+    <color name="m3_surface_variant">#EBF2EB</color>
+    <color name="m3_on_surface">#191C19</color>
+    <color name="m3_on_surface_variant">#414942</color>
+    <color name="m3_outline">#B3D1B8</color>
 </resources>

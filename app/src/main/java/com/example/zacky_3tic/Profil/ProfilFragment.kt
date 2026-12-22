@@ -2,6 +2,7 @@ package com.example.zacky_3tic.Profil
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.Menu
@@ -9,21 +10,41 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.MenuHost
 import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
+import com.bumptech.glide.Glide
 import com.example.zacky_3tic.LoginActivity
 import com.example.zacky_3tic.R
 import com.example.zacky_3tic.databinding.FragmentProfilBinding
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class ProfilFragment : Fragment() {
 
     private var _binding: FragmentProfilBinding? = null
     private val binding get() = _binding!!
+
+    private var profilePhotoUriStr: String = ""
+
+    private val pickProfilePhotoLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        if (uri != null) {
+            try {
+                requireActivity().contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            profilePhotoUriStr = uri.toString()
+            saveProfilePhotoUri(profilePhotoUriStr)
+            loadProfilePhoto(profilePhotoUriStr)
+            Toast.makeText(requireContext(), "Foto profil berhasil diperbarui!", Toast.LENGTH_SHORT).show()
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -43,7 +64,7 @@ class ProfilFragment : Fragment() {
 
         (requireActivity() as AppCompatActivity)
             .supportActionBar?.apply {
-                title = "Profil"
+                title = "Profil Pengguna"
                 setDisplayHomeAsUpEnabled(false)
             }
 
@@ -79,6 +100,27 @@ class ProfilFragment : Fragment() {
             binding.tvAvatarInitial.text = nama.take(1).uppercase()
         }
 
+        profilePhotoUriStr = sharedPref.getString("profile_photo_uri", "") ?: ""
+        loadProfilePhoto(profilePhotoUriStr)
+
+        // Aksi Edit Profil & Pilih Foto Profil
+        binding.btnEditProfil.setOnClickListener {
+            pickProfilePhotoLauncher.launch("image/*")
+        }
+
+        binding.cardAvatar.setOnClickListener {
+            if (profilePhotoUriStr.isNotBlank()) {
+                showFullProfilePhotoDialog(profilePhotoUriStr)
+            } else {
+                pickProfilePhotoLauncher.launch("image/*")
+            }
+        }
+
+        // Aksi Panduan Dasar Kompos -> Alihkan ke Tab Panduan
+        binding.btnPanduanDasar.setOnClickListener {
+            requireActivity().findViewById<BottomNavigationView>(R.id.bottom_nav_view)?.selectedItemId = R.id.panduan
+        }
+
         // Tombol Keluar dari Akun (Logout dengan AlertDialog)
         binding.btnKeluar.setOnClickListener {
             AlertDialog.Builder(requireContext())
@@ -102,6 +144,43 @@ class ProfilFragment : Fragment() {
                 }
                 .show()
         }
+    }
+
+    private fun loadProfilePhoto(uriStr: String) {
+        if (uriStr.isNotBlank()) {
+            binding.imgAvatarPhoto.visibility = View.VISIBLE
+            Glide.with(this)
+                .load(uriStr)
+                .centerCrop()
+                .into(binding.imgAvatarPhoto)
+        } else {
+            binding.imgAvatarPhoto.visibility = View.GONE
+        }
+    }
+
+    private fun saveProfilePhotoUri(uriStr: String) {
+        val sharedPref = requireActivity().getSharedPreferences(
+            "user_pref",
+            Context.MODE_PRIVATE
+        )
+        sharedPref.edit().putString("profile_photo_uri", uriStr).apply()
+    }
+
+    private fun showFullProfilePhotoDialog(uriStr: String) {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_image_preview, null)
+        val imgPreview = dialogView.findViewById<ImageView>(R.id.imgFullPreview)
+        Glide.with(this).load(uriStr).into(imgPreview)
+
+        val dialog = AlertDialog.Builder(requireContext())
+            .setView(dialogView)
+            .setPositiveButton("Tutup", null)
+            .setNeutralButton("Ganti Foto") { _, _ ->
+                pickProfilePhotoLauncher.launch("image/*")
+            }
+            .create()
+
+        dialog.window?.attributes?.windowAnimations = R.style.DialogAnimation
+        dialog.show()
     }
 
     override fun onDestroyView() {

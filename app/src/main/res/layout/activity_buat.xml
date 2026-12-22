@@ -1,33 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5FFFE"
+    android:background="#F4F7F4"
+    android:animateLayoutChanges="true"
     tools:context=".Home.BuatActivity">
 
-    <com.google.android.material.appbar.AppBarLayout
+    <!-- Background Header Wave -->
+    <View
+        android:id="@+id/background_header"
+        android:layout_width="0dp"
+        android:layout_height="75dp"
+        android:background="@drawable/bg_header_wave"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Green Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarBuat"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#FFFFFF">
-
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbarBuat"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="#FFFFFF"
-            app:titleTextColor="#16833B"
-            app:title="Buat Kompos" />
-
-    </com.google.android.material.appbar.AppBarLayout>
+        android:layout_height="50dp"
+        android:background="@android:color/transparent"
+        app:title="Buat Kompos"
+        app:titleTextColor="@android:color/white"
+        app:navigationIcon="@android:drawable/ic_menu_revert"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/background_header"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -40,216 +52,185 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:backgroundTint="#FFFFFF"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="#E0E0E0">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#81C784">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
-                    <!-- Nama Kompos -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Nama Kompos"
-                        android:textColor="@color/black"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="@font/spacegrostekbold"
+                        android:text="INFORMASI PROYEK"
+                        android:textColor="#16833B"
+                        android:textSize="12sp"
+                        android:letterSpacing="0.12" />
 
-                    <LinearLayout
+                    <!-- Nama Kompos (TextInputLayout) -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilNamaKompos"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:background="#F8F9FA"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="8dp">
+                        android:layout_marginTop="12dp"
+                        android:hint="Nama Kompos"
+                        app:startIconDrawable="@drawable/ic_edit"
+                        app:boxStrokeColor="#16833B"
+                        app:hintTextColor="#16833B"
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp">
 
-                        <EditText
+                        <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/edtNamaKompos"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:background="@android:color/transparent"
+                            android:fontFamily="@font/spacegrostekmedium"
+                            android:inputType="text"
                             android:text="Kompos Rumah"
-                            android:textColor="@color/black"
-                            android:textSize="14sp" />
-
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            app:srcCompat="@android:drawable/ic_menu_edit"
-                            app:tint="#666666"
-                            android:contentDescription="Edit icon" />
-                    </LinearLayout>
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
                     <!-- Foto Proyek Kompos -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="Foto Proyek Kompos"
-                        android:textColor="@color/black"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:layout_marginTop="18dp"
+                        android:fontFamily="@font/spacegrostekbold"
+                        android:text="FOTO PROYEK KOMPOS"
+                        android:textColor="#16833B"
+                        android:textSize="12sp"
+                        android:letterSpacing="0.12" />
 
                     <LinearLayout
+                        android:id="@+id/layoutTambahFoto"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:background="#F8F9FA"
+                        android:background="#E8F5E9"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center"
-                        android:orientation="horizontal"
+                        android:orientation="vertical"
                         android:padding="16dp">
 
-                        <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            app:srcCompat="@android:drawable/ic_menu_camera"
-                            app:tint="#16833B"
-                            android:contentDescription="Camera icon" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="Ketuk untuk tambah foto kompos"
-                            android:textColor="#16833B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                app:srcCompat="@drawable/outline_add_a_photo_24"
+                                app:tint="#16833B"
+                                android:contentDescription="Camera icon" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:fontFamily="@font/spacegrostekbold"
+                                android:text="Ketuk untuk tambah foto kompos"
+                                android:textColor="#16833B"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/imgCompostPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="160dp"
+                            android:layout_marginTop="12dp"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone"
+                            android:contentDescription="Preview Foto"
+                            tools:visibility="visible" />
                     </LinearLayout>
 
                     <!-- Tanggal Mulai -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="Tanggal Mulai"
-                        android:textColor="@color/black"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilTanggalMulai"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:background="#F8F9FA"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="12dp">
+                        android:layout_marginTop="18dp"
+                        android:hint="Tanggal Mulai"
+                        app:startIconDrawable="@drawable/outline_calendar_month_24"
+                        app:boxStrokeColor="#16833B"
+                        app:hintTextColor="#16833B"
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp">
 
-                        <TextView
-                            android:layout_width="0dp"
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/edtTanggalMulai"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="05/10/2025"
-                            android:textColor="@color/black"
-                            android:textSize="14sp" />
-
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            app:srcCompat="@android:drawable/ic_menu_my_calendar"
-                            app:tint="#666666"
-                            android:contentDescription="Calendar icon" />
-                    </LinearLayout>
+                            android:fontFamily="@font/spacegrostekmedium"
+                            android:focusable="false"
+                            android:clickable="true"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
                     <!-- Jenis Bahan Utama -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="Jenis Bahan Utama"
-                        android:textColor="@color/black"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilJenisBahan"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:background="#F8F9FA"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="12dp">
+                        android:layout_marginTop="16dp"
+                        android:hint="Jenis Bahan Utama"
+                        app:boxStrokeColor="#16833B"
+                        app:hintTextColor="#16833B"
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp">
 
-                        <TextView
-                            android:layout_width="0dp"
+                        <AutoCompleteTextView
+                            android:id="@+id/autoCompleteBahan"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
+                            android:fontFamily="@font/spacegrostekmedium"
+                            android:inputType="none"
                             android:text="Sisa sayuran &amp; buah"
-                            android:textColor="@color/black"
-                            android:textSize="14sp" />
-
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            app:srcCompat="@android:drawable/arrow_down_float"
-                            app:tint="#666666"
-                            android:contentDescription="Dropdown icon" />
-                    </LinearLayout>
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
                     <!-- Perkiraan Jumlah Sampah Organik -->
-                    <LinearLayout
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilJumlahSampah"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:hint="Perkiraan Jumlah Sampah Organik (kg)"
+                        app:startIconDrawable="@drawable/ic_weight"
+                        app:boxStrokeColor="#16833B"
+                        app:hintTextColor="#16833B"
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp">
 
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Perkiraan Jumlah Sampah Organik"
-                            android:textColor="@color/black"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="2 kg"
-                            android:textColor="#16833B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:background="#F8F9FA"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="8dp">
-
-                        <EditText
+                        <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/edtJumlahSampah"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:background="@android:color/transparent"
+                            android:fontFamily="@font/spacegrostekmedium"
                             android:inputType="numberDecimal"
                             android:text="2"
-                            android:textColor="@color/black"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="kg"
-                            android:textColor="#666666"
-                            android:textSize="14sp" />
-                    </LinearLayout>
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -260,20 +241,21 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:backgroundTint="#E8F5E9"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeWidth="0dp">
+                app:strokeWidth="1dp"
+                app:strokeColor="#A5D6A7">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:padding="18dp">
 
                     <ImageView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         app:srcCompat="@android:drawable/ic_menu_recent_history"
                         app:tint="#16833B"
                         android:contentDescription="Clock icon" />
@@ -281,40 +263,44 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="14dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Estimasi proses: ±30–45 hari"
+                            android:fontFamily="@font/spacegrostekbold"
+                            android:text="Kalkulasi Estimasi Otomatis"
                             android:textColor="#16833B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="15sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Perkiraan waktu hingga kompos matang dan siap panen berdasarkan bahan organik yang dimasukkan."
+                            android:fontFamily="@font/spacegrostekregular"
+                            android:text="Estimasi waktu panen dihitung secara otomatis berdasarkan jenis bahan dan jumlah kg yang Anda masukkan."
                             android:textColor="#555555"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Button Mulai Kompos -->
-            <Button
+            <!-- MaterialButton Mulai Kompos (Pill Style) -->
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMulaiKompos"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="24dp"
                 android:backgroundTint="#16833B"
-                android:text="Buat Kompos"
+                android:fontFamily="@font/spacegrostekbold"
+                android:text="Mulai Kompos"
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
-                app:cornerRadius="8dp" />
+                app:icon="@android:drawable/ic_media_play"
+                app:iconTint="@android:color/white"
+                app:cornerRadius="26dp" />
 
             <!-- Footer Note -->
             <TextView
@@ -322,6 +308,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:gravity="center"
+                android:fontFamily="@font/spacegrostekregular"
                 android:text="Data dapat diubah dan dipantau berkala setelah batch aktif"
                 android:textColor="#888888"
                 android:textSize="12sp" />
@@ -329,4 +316,4 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

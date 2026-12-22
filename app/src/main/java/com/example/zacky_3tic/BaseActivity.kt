@@ -29,8 +29,6 @@ class BaseActivity : AppCompatActivity() {
             insets
         }
 
-// HomeFragment sebagai fragment default
-        replaceFragment(HomeFragment())
         binding.bottomNavView.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.home -> {
@@ -52,13 +50,21 @@ class BaseActivity : AppCompatActivity() {
                 else -> false
             }
         }
+
+        if (savedInstanceState == null) {
+            binding.bottomNavView.selectedItemId = R.id.home
+        }
     }
 
     private fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
-            .replace(binding.fragmentContainer.id, fragment)
-            // .addToBackStack(null) sengaja dinonaktifkan: saat back langsung keluar aplikasi
-            .commit()
+            .setCustomAnimations(
+                R.anim.fade_in,
+                R.anim.fade_out,
+                R.anim.fade_in,
+                R.anim.fade_out
+            )
+            .replace(R.id.fragment_container, fragment)
+            .commitAllowingStateLoss()
     }
-
 }

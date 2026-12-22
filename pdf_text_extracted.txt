@@ -1,0 +1,898 @@
+MODUL PRAKTIKUM / PERTEMUAN 12
+Room Database.
+Belajar lewat praktik.
+Modul ini disusun sebagai panduan praktikum bertahap. Ikuti setiap card kode sesuai nama
+file, jalankan aplikasi, lalu cek hasilnya sebelum berpindah ke tahapan berikutnya.
+Notes App
+Studi kasus
+Kotlin
+Bahasa
+Room / SQLite
+Penyimpanan
+HASIL BELAJAR SEBELUM MEMULAI
+Siapkan proyek Android berbasis Kotlin + XML Views
+yang telah memiliki MainActivity dan
+BottomNavigationView.
+Prasyarat: Activity, Fragment, XML Layout, dan dasar
+Kotlin.
+Estimasi pembelajaran: 1 pertemuan praktikum
+(sesuaikan dengan RPS dan kecepatan kelas).
+Daftar tahapan
+01 Memahami dasar Room Database
+02 Menyiapkan proyek & package
+03 Memasang Room dan KSP
+04 Membuat Entity, DAO, Database
+05 Navigasi dan Fragment Note
+06 Form input & penyimpanan
+07 RecyclerView dan hapus data
+08 Pengujian Database Inspector
+09 Perubahan skema & migrasi
+CARA
+MEMBACA
+CARD KODE
+Nama file berada di bagian atas card • kode dapat disalin tanpa nomor baris • bila card memiliki beberapa
+bagian, gabungkan semuanya sesuai urutan.
+Memahami peran Entity, DAO, dan RoomDatabase.
+Menambahkan, membaca, dan menghapus catatan.
+Memakai Coroutine dan RecyclerView.
+Menguji data dengan Database Inspector.
+Membedakan error skema dan error migrasi.
+MODUL PRAKTIKUM • KOTLIN + ROOM 01
+01 TAHAP PRAKTIKUM / FONDASI
+Mengenal arsitektur Room Database
+Room menyediakan lapisan persistensi di atas SQLite sehingga aplikasi dapat menyimpan catatan lokal
+dengan API yang lebih terstruktur.
+LANDASAN TEORI
+Apa itu Room Database?
+Room Database adalah bagian dari Android Jetpack yang menyediakan lapisan abstraksi di atas SQLite. Data
+tetap disimpan dalam database SQLite pada perangkat, tetapi aplikasi mengaksesnya melalui class dan fungsi
+Kotlin yang lebih terstruktur. Room menggunakan anotasi untuk mendefinisikan tabel, operasi query, dan
+konfigurasi database.
+Pada praktikum ini, Room digunakan untuk membuat aplikasi catatan (Notes). Pengguna dapat memasukkan
+judul dan isi catatan, melihat daftar catatan yang telah tersimpan, dan menghapus catatan. Catatan tetap
+tersedia setelah aplikasi ditutup karena disimpan secara lokal, bukan hanya di variabel sementara.
+01 / Persisten
+Data tersimpan di SQLite sehingga
+tidak hilang hanya karena Activity
+ditutup.
+02 / Terstruktur
+Entity mendefinisikan tabel, DAO
+mengelola query, dan Database
+menghubungkan keduanya.
+03 / Terverifikasi
+Banyak kesalahan query dapat
+dideteksi saat kompilasi melalui
+pemrosesan anotasi Room.
+SQLite secara langsung
+Developer menulis query SQL dan mengelola objek untuk
+membaca hasil query. Cocok untuk kebutuhan tertentu
+yang membutuhkan kendali lebih langsung.
+SQLite menggunakan Room
+Query SQL ditempatkan pada DAO, sedangkan data baris
+dipetakan ke data class. Struktur kode lebih mudah
+dipelihara dan diuji.
+i Room bukan penyimpanan cloud
+Room bekerja pada database lokal perangkat. Fitur sinkronisasi antarperangkat memerlukan mekanisme
+tambahan, misalnya API dan server.
+01
+Entity
+Representasi struktur tabel dan
+kolom, ditulis menggunakan 
+@Entity .
+02
+DAO
+Interface yang mendeklarasikan
+operasi akses data seperti @Query ,
+@Insert , dan @Delete .
+03
+Database
+Class yang menghubungkan Entity
+dan DAO melalui RoomDatabase .
+BAGAIMANA DATA BERPINDAH?
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 02
+Form Input
+Title + Content
+→ NoteEntity Objek catatan → NoteDao insert / getAll → SQLite Penyimpanan lokal
+Gambar 1. Diagram hubungan Entity, DAO, RoomDatabase, dan SQLite dari materi pertemuan.
+Anotasi dasar yang digunakan
+Anotasi / fungsi Kegunaan Contoh
+@Entity Menandai class sebagai tabel database. tableName = "notes"
+@PrimaryKey Menentukan kunci unik untuk setiap baris. autoGenerate = true
+@Dao Menandai interface yang berisi operasi data. interface NoteDao
+@Insert / @Delete Menambahkan atau menghapus satu objek Entity. insert(note)
+@Query Menjalankan perintah SQL yang ditulis developer. SELECT * FROM notes
+@Database Menentukan kumpulan Entity dan versi skema. version = 1
+CRUD pada praktikum
+Create = Insert · Read = Query · Delete = Delete. Operasi 
+Update menjadi latihan pengayaan.
+Coroutine & suspend
+Operasi akses data dapat memerlukan waktu. Fungsi DAO
+bertanda suspend  dipanggil melalui coroutine agar tidak
+memblokir interaksi antarmuka.
+Kenapa database memiliki versi? Ketika kolom atau tabel berubah, struktur SQLite perlu diperbarui melalui 
+migration. Mengubah hanya nomor versi tanpa strategi migrasi dapat menyebabkan aplikasi gagal membuka
+database. Pembahasan dan contoh ada pada Tahap 09.
+i Konsep penting
+Room bukan database baru yang terpisah dari SQLite. Room membantu mengelola akses serta validasi skema
+SQLite menggunakan Entity dan DAO.
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 03
+02 TAHAP PRAKTIKUM / PERSIAPAN
+Siapkan proyek Android Studio
+Mulai dari proyek yang sudah mempunyai Home, Message, dan More. Kita akan menambah fitur Notes
+pada navigasi yang sama.
+01 Buat package Note
+Klik kanan package utama → New → Package → beri nama Note.
+TUJUAN
+Mengelompokkan antarmuka fitur catatan di package
+khusus, tanpa mengubah fitur Home, Message, dan More
+yang sudah dibuat.
+CEK
+Package Note  berada pada level yang sama dengan
+package fitur lain.
+Gambar 2. Package Note dibuat sejajar dengan Home, Message, dan More.
+✓ Checkpoint 01
+Pastikan package Note sudah dibuat sejajar dengan Home, Message, dan More sebelum melanjutkan ke
+penyusunan struktur data.
+02 Susun folder data
+Gabungkan dengan package api atau model yang sudah ada, tanpa menghapus fitur proyek sebelumnya.
+TUJUAN
+Memisahkan logika akses data dari layar aplikasi. Package 
+entity  dan dao  berada di bawah data .
+CEK
+Nama folder konsisten dengan perintah package  pada file
+Kotlin.
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 04
+Gambar 3. Struktur data/dao, data/entity, dan AppDatabase di Android
+Studio.
+i Sesuaikan package
+Kode modul memakai com.example.my_apps sebagai contoh. Jika nama package proyek berbeda, sesuaikan
+package declaration dan import di semua file.
+Struktur folder proyek TREE
+com.example.my_apps/
+├── data/
+│   ├── api/              (sudah ada bila memakai API)
+│   ├── model/            (sudah ada bila memakai API)
+│   ├── dao/
+│   │   └── NoteDao.kt
+│   ├── entity/
+│   │   └── NoteEntity.kt
+│   └── AppDatabase.kt
+└── Note/
+    ├── FragmentNote.kt
+    ├── NoteFormActivity.kt
+    └── NoteAdapter.kt
+res/layout/
+    fragment_note.xml
+    activity_note_form.xml
+    item_note.xml
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 05
+03 TAHAP PRAKTIKUM / DEPENDENSI
+Instalasi Room dan KSP
+Room membutuhkan runtime, compiler, dan dukungan KSP agar class database dapat digenerasikan
+pada waktu build.
+03 Tambahkan plugin dan dependencies
+Contoh berikut mempertahankan konfigurasi pada materi sumber yang menggunakan Room 2.6.1.
+TUJUAN
+Menambahkan library Room dan plugin pemrosesan
+anotasi KSP agar implementasi DAO dapat dibuat saat
+kompilasi.
+CEK
+Lakukan Sync Project with Gradle Files dan pastikan tidak
+ada error dependensi.
+Kode Gradle di bawah merupakan tiga potongan terpisah: bagian Project, plugin pada Module :app , dan
+dependencies. Gabungkan ke blok yang sudah ada pada berkas masing-masing.
+! Perhatikan kecocokan versi
+build.gradle.kts (Project) KOTLIN DSL
+plugins {
+// Pertahankan plugin lain yang sudah ada.
+id("com.google.devtools.ksp") version "1.9.10-1.0.13" apply false
+}
+build.gradle.kts (:app) · plugins KOTLIN DSL
+plugins {
+// Tambahkan ke blok plugins yang sudah ada.
+id("com.google.devtools.ksp")
+}
+build.gradle.kts (:app) · dependencies KOTLIN DSL
+dependencies {
+// Tambahkan ke blok dependencies yang sudah ada.
+val roomVersion = "2.6.1"
+implementation("androidx.room:room-runtime:$roomVersion")
+implementation("androidx.room:room-ktx:$roomVersion")
+ksp("androidx.room:room-compiler:$roomVersion")
+implementation("androidx.recyclerview:recyclerview:1.3.2")
+}
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 06
+KSP harus sesuai dengan versi Kotlin yang dipakai oleh proyek. Kombinasi pada materi merupakan contoh proyek
+pembelajaran, bukan jaminan kompatibel pada setiap proyek Android Studio terbaru.
+1. Tambahkan plugin KSP di Gradle project.
+2. Aktifkan plugin KSP pada module app.
+3. Tambahkan dependency Room, RecyclerView, dan komponen pendukung.
+4. Klik Sync Now, lalu pastikan tidak ada error.
+04 TAHAP PRAKTIKUM / DATA LAYER
+Buat Entity → DAO → Database
+Ketiga file ini adalah inti penyimpanan lokal. Kerjakan berurutan supaya hubungan antarbagian dapat
+dipahami.
+04 Buat NoteEntity.kt
+Catatan disimpan pada tabel notes dengan kolom id, title, content, dan createdAt.
+TUJUAN
+Mendefinisikan satu objek catatan sebagai satu baris tabel 
+notes .
+PERHATIKAN
+id  menjadi Primary Key otomatis; createdAt  memakai
+waktu milidetik saat objek dibuat.
+data/entity/NoteEntity.kt KOTLIN
+package com.example.my_apps.data.entity
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+@Entity(tableName = "notes")
+data class NoteEntity(
+@PrimaryKey(autoGenerate = true)
+val id: Int = 0,
+val title: String,
+val content: String,
+val createdAt: Long = System.currentTimeMillis()
+)
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 07
+05 Buat NoteDao.kt
+DAO menjadi pintu akses semua operasi yang diperlukan di aplikasi Notes.
+TUJUAN
+Menentukan operasi yang diizinkan aplikasi terhadap
+catatan tanpa menulis SQL di Activity atau Fragment.
+PERHATIKAN
+getAll()  membaca daftar terbaru, insert()  menambah
+catatan, dan delete()  menghapus berdasarkan objek.
+@Query
+Memanggil daftar catatan terbaru
+lebih dahulu.
+@Insert
+Menambahkan catatan ke SQLite.
+@Delete
+Menghapus baris berdasarkan
+primary key.
+STRUKTUR TABEL n o t e s
+Kolom Tipe Kotlin Keterangan
+id Int Primary Key, auto increment
+title String Judul catatan
+content String Isi catatan
+createdAt Long Waktu dibuat (ms)
+data/dao/NoteDao.kt KOTLIN
+package com.example.my_apps.data.dao
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import com.example.my_apps.data.entity.NoteEntity
+@Dao
+interface NoteDao {
+@Query("SELECT * FROM notes ORDER BY createdAt DESC")
+suspend fun getAll(): List<NoteEntity>
+@Insert
+suspend fun insert(note: NoteEntity)
+@Delete
+suspend fun delete(note: NoteEntity)
+}
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 08
+06 Buat AppDatabase.kt
+Class ini mendeklarasikan entitas, versi skema, dan objek Singleton.
+TUJUAN
+Menyatukan Entity dan DAO dalam satu konfigurasi
+database SQLite bernama app_database .
+PERHATIKAN
+Gunakan Singleton agar aplikasi tidak berulang kali
+membuat instance database.
+Class AppDatabase  mendefinisikan nama database dan menyediakan noteDao()  untuk dipakai di layar aplikasi.
+i Mengapa menggunakan Singleton?
+RoomDatabase relatif mahal dibuat berulang kali. getInstance() memastikan pemakaian instance yang sama
+dalam proses aplikasi.
+data/AppDatabase.kt KOTLIN BAGIAN 1/2
+package com.example.my_apps.data
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import com.example.my_apps.data.dao.NoteDao
+import com.example.my_apps.data.entity.NoteEntity
+@Database(
+entities = [NoteEntity::class],
+version = 1,
+exportSchema = false
+)
+abstract class AppDatabase : RoomDatabase() {
+abstract fun noteDao(): NoteDao
+companion object {
+@Volatile
+private var INSTANCE: AppDatabase? = null
+data/AppDatabase.kt KOTLIN BAGIAN 2/2
+fun getInstance(context: Context): AppDatabase =
+INSTANCE ?: synchronized(this) {
+INSTANCE ?: Room.databaseBuilder(
+context.applicationContext,
+AppDatabase::class.java,
+"app_database"
+).build().also { INSTANCE = it }
+}
+}
+}
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 09
+✓ Checkpoint 02
+Pastikan ketiga class dikenali IDE dan proyek bisa di-build tanpa unresolved reference.
+05 TAHAP PRAKTIKUM / TAMPILAN AWAL
+Hubungkan Notes ke navigasi
+Tambahkan menu Notes pada bottom navigation, lalu buat fragment berisi Toolbar, RecyclerView, dan
+tombol tambah catatan.
+07 Tambahkan item menu Notes
+Edit res/menu/bottom_nav_menu.xml. Tempelkan item berikut di dalam elemen <menu>.
+TUJUAN
+Memberi akses ke fitur Notes melalui Bottom Navigation
+yang telah dipakai pada pertemuan sebelumnya.
+CEK
+ID note  harus sama dengan ID yang ditangani oleh
+listener navigasi.
+08 Hubungkan menu ke FragmentNote
+Masukkan cabang berikut pada listener navigasi di MainActivity.
+TUJUAN
+Menghubungkan pilihan menu Notes dengan Fragment
+yang akan menampilkan daftar catatan.
+PERHATIKAN
+Potongan kode ditempatkan di dalam blok listener navigasi
+yang sudah ada, bukan sebagai fungsi baru.
+i Icon menu
+Pastikan ic_notes dan ic_add telah tersedia di res/drawable. Jika belum, buat melalui New → Vector Asset.
+res/menu/bottom_nav_menu.xml · item baru XML
+<item
+android:id="@+id/note"
+android:icon="@drawable/ic_notes"
+android:title="Notes" />
+MainActivity.kt · di dalam listener navigasi KOTLIN
+R.id.note -> {
+replaceFragment(FragmentNote())
+true
+}
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 10
+09 Desain fragment_note.xml
+Toolbar berada di atas, RecyclerView di tengah, dan tombol FAB (+) di kanan bawah.
+TUJUAN
+Membuat halaman Notes: Toolbar untuk judul,
+RecyclerView untuk daftar, dan FAB sebagai tombol
+tambah.
+CEK
+Constraint RecyclerView berada di bawah Toolbar dan FAB
+menempel pada pojok kanan bawah.
+Salin semua bagian XML secara berurutan menjadi satu file lengkap. Jangan membuat tiga file berbeda untuk
+potongan kode yang dipisah demi keterbacaan.
+res/layout/fragment_note.xml XML BAGIAN 1/3
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+android:layout_width="match_parent"
+android:layout_height="match_parent">
+<androidx.appcompat.widget.Toolbar
+android:id="@+id/toolbar"
+android:layout_width="0dp"
+android:layout_height="?attr/actionBarSize"
+android:background="?attr/colorPrimary"
+app:title="Note"
+app:titleTextColor="@android:color/white"
+app:layout_constraintTop_toTopOf="parent"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent" />
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 11
+Gambar 4. Hasil tampilan awal Fragment Note dengan tombol FAB (+).
+res/layout/fragment_note.xml XML BAGIAN 2/3
+<androidx.recyclerview.widget.RecyclerView
+android:id="@+id/rvNotes"
+android:layout_width="0dp"
+android:layout_height="0dp"
+android:padding="12dp"
+android:clipToPadding="false"
+app:layout_constraintTop_toBottomOf="@id/toolbar"
+app:layout_constraintBottom_toBottomOf="parent"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent" />
+<com.google.android.material.floatingactionbutton.FloatingActionButton
+android:id="@+id/fabAddNote"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_margin="16dp"
+android:contentDescription="Tambah catatan"
+android:src="@drawable/ic_add"
+app:layout_constraintBottom_toBottomOf="parent"
+app:layout_constraintEnd_toEndOf="parent" />
+res/layout/fragment_note.xml XML BAGIAN 3/3
+</androidx.constraintlayout.widget.ConstraintLayout>
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 12
+✓ Checkpoint 03
+Jalankan aplikasi. Saat menu Notes dipilih, Fragment Note harus terbuka dan tombol (+) terlihat.
+06 TAHAP PRAKTIKUM / CREATE
+Buat form dan simpan catatan
+Form terdiri dari dua field, Title dan Content. Setelah validasi berhasil, data dimasukkan ke database
+melalui coroutine.
+10 Siapkan NoteFormActivity
+Buat Empty Views Activity bernama NoteFormActivity di package Note. Pastikan terdaftar di
+AndroidManifest.xml.
+TUJUAN
+Menyiapkan Activity terpisah agar pengguna dapat menulis
+judul dan isi catatan.
+CEK
+Pastikan Activity tercatat di AndroidManifest.xml ;
+pembuatan melalui wizard biasanya menambahkannya
+otomatis.
+11 Buat layout activity_note_form.xml
+Gunakan Toolbar, MaterialCardView, dua TextInputLayout, dan tombol Save.
+TUJUAN
+Menyusun form input dengan dua TextInputEditText dan
+satu tombol Save.
+PERHATIKAN
+Gunakan ID etTitle , etContent , dan btnSaveNote  agar
+cocok dengan kode Kotlin.
+Bagian XML berikut membentuk satu layout yang sama. Perhatikan penutupan setiap tag TextInputLayout , 
+LinearLayout , dan ConstraintLayout .
+MEMAHAMI KOMPONEN FRAGMENT
+Toolbar Menampilkan judul halaman Note pada bagian atas.
+RecyclerView Wadah daftar catatan yang akan ditampilkan dari DAO.
+FAB (+) Aksi cepat untuk membuka NoteFormActivity.
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 13
+res/layout/activity_note_form.xml XML BAGIAN 1/5
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+android:layout_width="match_parent"
+android:layout_height="match_parent">
+<androidx.appcompat.widget.Toolbar
+android:id="@+id/toolbar"
+android:layout_width="0dp"
+android:layout_height="?attr/actionBarSize"
+android:background="?attr/colorPrimary"
+app:title="Note Form"
+app:titleTextColor="@android:color/white"
+app:layout_constraintTop_toTopOf="parent"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent" />
+res/layout/activity_note_form.xml XML BAGIAN 2/5
+<com.google.android.material.card.MaterialCardView
+android:id="@+id/cardForm"
+android:layout_width="0dp"
+android:layout_height="wrap_content"
+android:layout_margin="16dp"
+app:cardCornerRadius="16dp"
+app:cardElevation="4dp"
+app:layout_constraintTop_toBottomOf="@id/toolbar"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent">
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="vertical"
+android:padding="16dp">
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 14
+res/layout/activity_note_form.xml XML BAGIAN 3/5
+<com.google.android.material.textfield.TextInputLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:hint="Title">
+<com.google.android.material.textfield.TextInputEditText
+android:id="@+id/etTitle"
+android:layout_width="match_parent"
+android:layout_height="wrap_content" />
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="12dp"
+android:hint="Content">
+res/layout/activity_note_form.xml XML BAGIAN 4/5
+<com.google.android.material.textfield.TextInputEditText
+android:id="@+id/etContent"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:minLines="4"
+android:gravity="top"
+android:inputType="textMultiLine" />
+</com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.button.MaterialButton
+android:id="@+id/btnSaveNote"
+android:layout_width="0dp"
+android:layout_height="wrap_content"
+android:layout_margin="16dp"
+android:text="Save"
+app:layout_constraintTop_toBottomOf="@id/cardForm"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent" />
+res/layout/activity_note_form.xml XML BAGIAN 5/5
+</androidx.constraintlayout.widget.ConstraintLayout>
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 15
+Gambar 5. Form sebelum diisi. Gambar 6. Contoh data yang siap disimpan.
+12 Terapkan aksi Save
+Tombol Save membaca input, memvalidasi, membuat NoteEntity, lalu memanggil DAO insert().
+TUJUAN
+Melakukan validasi kolom dan memanggil 
+NoteDao.insert()  setelah pengguna menekan Save.
+PERHATIKAN
+Kegagalan input menampilkan Toast, sedangkan
+penyimpanan berhasil menutup Activity sehingga daftar
+dapat dimuat ulang.
+Buat class ini setelah layout form selesai. Komponen binding telah diaktifkan dari pertemuan sebelumnya; pada
+pertemuan ini kita hanya menggunakannya.
+Note/NoteFormActivity.kt KOTLIN BAGIAN 1/4
+package com.example.my_apps.Note
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.my_apps.data.AppDatabase
+import com.example.my_apps.data.entity.NoteEntity
+import com.example.my_apps.databinding.ActivityNoteFormBinding
+import kotlinx.coroutines.launch
+class NoteFormActivity : AppCompatActivity() {
+private lateinit var binding: ActivityNoteFormBinding
+private lateinit var db: AppDatabase
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 16
+INPUT 
+Title + Content → VALIDASI Tidak kosong → INSERT DAO + Coroutine → SELESAI finish()
+Note/NoteFormActivity.kt KOTLIN BAGIAN 2/4
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+binding = ActivityNoteFormBinding.inflate(layoutInflater)
+setContentView(binding.root)
+db = AppDatabase.getInstance(this)
+binding.btnSaveNote.setOnClickListener {
+val title = binding.etTitle.text.toString().trim()
+val content = binding.etContent.text.toString().trim()
+if (title.isBlank() || content.isBlank()) {
+Toast.makeText(
+this, "Isi semua kolom!", Toast.LENGTH_SHORT
+).show()
+return@setOnClickListener
+Note/NoteFormActivity.kt KOTLIN BAGIAN 3/4
+}
+binding.btnSaveNote.isEnabled = false
+lifecycleScope.launch {
+try {
+db.noteDao().insert(
+NoteEntity(title = title, content = content)
+)
+finish()
+} catch (e: Exception) {
+binding.btnSaveNote.isEnabled = true
+Toast.makeText(
+this@NoteFormActivity,
+"Gagal menyimpan catatan",
+Toast.LENGTH_SHORT
+Note/NoteFormActivity.kt KOTLIN BAGIAN 4/4
+).show()
+}
+}
+}
+}
+}
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 17
+i Mengapa coroutine?
+Operasi Room yang menggunakan suspend dipanggil dari lifecycleScope.launch sehingga proses akses database
+tidak perlu memblokir interaksi antarmuka.
+07 TAHAP PRAKTIKUM / READ + DELETE
+Tampilkan dan hapus data
+Agar catatan terlihat, kita membangun item layout, adapter RecyclerView, dan logika pembacaan di
+FragmentNote.
+13 Desain item_note.xml
+Satu baris catatan memuat judul, isi, dan ikon untuk menghapus.
+TUJUAN
+Membuat tampilan untuk satu catatan. RecyclerView akan
+menggunakan layout ini berulang untuk banyak baris.
+CEK
+ID tvTitle , tvContent , dan btnDelete  tersedia di XML.
+UJI VALIDASI FORM
+Kasus A Title kosong → tampil Toast “Isi semua kolom!”, data tidak disimpan.
+Kasus B Title dan Content terisi → aplikasi menyimpan catatan dan menutup form.
+Kasus C Catatan harus tetap tersimpan meskipun Activity ditutup.
+res/layout/item_note.xml XML BAGIAN 1/3
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="horizontal"
+android:gravity="center_vertical"
+android:padding="12dp">
+<LinearLayout
+android:layout_width="0dp"
+android:layout_height="wrap_content"
+android:layout_weight="1"
+android:orientation="vertical">
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 18
+14 Buat NoteAdapter.kt
+Adapter mengikat NoteEntity ke item layout dan menyediakan dialog konfirmasi sebelum penghapusan.
+TUJUAN
+Menghubungkan setiap NoteEntity  dengan tampilan item
+serta meneruskan perintah hapus ke Fragment.
+PERHATIKAN
+Adapter hanya meminta penghapusan melalui callback.
+Query database tetap dijalankan oleh Fragment.
+res/layout/item_note.xml XML BAGIAN 2/3
+<TextView
+android:id="@+id/tvTitle"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:textStyle="bold"
+android:textSize="16sp" />
+<TextView
+android:id="@+id/tvContent"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="4dp" />
+</LinearLayout>
+<ImageView
+android:id="@+id/btnDelete"
+android:layout_width="48dp"
+android:layout_height="48dp"
+android:padding="12dp"
+android:src="@drawable/ic_delete"
+res/layout/item_note.xml XML BAGIAN 3/3
+android:contentDescription="Hapus catatan" />
+</LinearLayout>
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 19
+Note/NoteAdapter.kt KOTLIN BAGIAN 1/3
+package com.example.my_apps.Note
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.example.my_apps.data.entity.NoteEntity
+import com.example.my_apps.databinding.ItemNoteBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+class NoteAdapter(
+private val notes: List<NoteEntity>,
+private val onDelete: (NoteEntity) -> Unit
+) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
+class NoteViewHolder(val binding: ItemNoteBinding) :
+RecyclerView.ViewHolder(binding.root)
+Note/NoteAdapter.kt KOTLIN BAGIAN 2/3
+override fun onCreateViewHolder(
+parent: ViewGroup,
+viewType: Int
+): NoteViewHolder {
+val binding = ItemNoteBinding.inflate(
+LayoutInflater.from(parent.context), parent, false
+)
+return NoteViewHolder(binding)
+}
+override fun onBindViewHolder(
+holder: NoteViewHolder,
+position: Int
+) {
+val note = notes[position]
+holder.binding.tvTitle.text = note.title
+holder.binding.tvContent.text = note.content
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 20
+i Pemisahan tanggung jawab
+Callback onDelete menjaga Adapter tidak perlu mengetahui implementasi DAO atau instance FragmentNote.
+15 Lengkapi FragmentNote.kt
+Fragment menyiapkan RecyclerView, memuat data pada onResume(), dan menghapus sesuai pilihan
+pengguna.
+TUJUAN
+Menampilkan data dari DAO dan menyegarkan daftar
+setelah menyimpan atau menghapus catatan.
+PERHATIKAN
+Binding Fragment dibersihkan pada onDestroyView()  agar
+referensi view tidak bertahan terlalu lama.
+Kode Fragment menggabungkan inisialisasi RecyclerView, callback hapus, pembacaan data, dan pembersihan binding
+ketika view dihancurkan.
+Note/NoteAdapter.kt KOTLIN BAGIAN 3/3
+holder.binding.btnDelete.setOnClickListener {
+MaterialAlertDialogBuilder(holder.itemView.context)
+.setTitle("Hapus Catatan")
+.setMessage("Yakin ingin menghapus catatan ini?")
+.setPositiveButton("Ya") { _, _ -> onDelete(note) }
+.setNegativeButton("Batal", null)
+.show()
+}
+}
+override fun getItemCount(): Int = notes.size
+}
+Note/FragmentNote.kt KOTLIN BAGIAN 1/5
+package com.example.my_apps.Note
+import android.content.Intent
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.my_apps.data.AppDatabase
+import com.example.my_apps.data.entity.NoteEntity
+import com.example.my_apps.databinding.FragmentNoteBinding
+import kotlinx.coroutines.launch
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 21
+Note/FragmentNote.kt KOTLIN BAGIAN 2/5
+class FragmentNote : Fragment() {
+private var _binding: FragmentNoteBinding? = null
+private val binding get() = _binding!!
+private lateinit var db: AppDatabase
+private lateinit var adapter: NoteAdapter
+private val notes = mutableListOf<NoteEntity>()
+override fun onCreateView(
+inflater: LayoutInflater,
+container: ViewGroup?,
+savedInstanceState: Bundle?
+): View {
+_binding = FragmentNoteBinding.inflate(inflater, container, false)
+return binding.root
+}
+override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+super.onViewCreated(view, savedInstanceState)
+db = AppDatabase.getInstance(requireContext())
+adapter = NoteAdapter(notes) { note -> deleteNote(note) }
+Note/FragmentNote.kt KOTLIN BAGIAN 3/5
+binding.rvNotes.layoutManager = LinearLayoutManager(requireContext())
+binding.rvNotes.adapter = adapter
+binding.rvNotes.addItemDecoration(
+DividerItemDecoration(
+requireContext(), DividerItemDecoration.VERTICAL
+)
+)
+binding.fabAddNote.setOnClickListener {
+startActivity(Intent(requireContext(), NoteFormActivity::class.java))
+}
+}
+override fun onResume() {
+super.onResume()
+if (_binding != null) fetchNotes()
+}
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 22
++
+Tambah
+FAB membuka NoteFormActivity.
+↻
+Refresh
+onResume() memuat catatan terbaru.
+×
+Hapus
+Konfirmasi → DAO delete() → muat
+ulang.
+✓ Checkpoint 04
+Tambahkan tiga catatan, kembali ke halaman Notes, lalu uji tombol hapus. Memilih Batal tidak boleh menghapus
+data.
+08 TAHAP PRAKTIKUM / VALIDASI
+Uji data di Database Inspector
+Jangan hanya mengecek tampilan. Buktikan bahwa data disimpan sebagai record pada SQLite.
+Note/FragmentNote.kt KOTLIN BAGIAN 4/5
+private fun fetchNotes() {
+viewLifecycleOwner.lifecycleScope.launch {
+val result = db.noteDao().getAll()
+notes.clear()
+notes.addAll(result)
+adapter.notifyDataSetChanged()
+}
+}
+private fun deleteNote(note: NoteEntity) {
+viewLifecycleOwner.lifecycleScope.launch {
+db.noteDao().delete(note)
+fetchNotes()
+}
+}
+Note/FragmentNote.kt KOTLIN BAGIAN 5/5
+override fun onDestroyView() {
+binding.rvNotes.adapter = null
+_binding = null
+super.onDestroyView()
+}
+}
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 23
+01 Jalankan aplikasi pada emulator/perangkat dan buka menu Notes.
+02 Tekan FAB (+), isi Title dan Content, lalu tekan Save.
+03 Pastikan kembali ke daftar dan catatan tampil di RecyclerView.
+04 Di Android Studio: View > Tool Windows > App Inspection > Database Inspector.
+05 Pilih proses aplikasi, buka app_database > notes, periksa id, title, content, createdAt.
+06 Uji tombol hapus: pilih Batal (data tetap), lalu Ya (data terhapus).
+Gambar 7. App Inspection menampilkan tabel notes dan nilai yang sudah disimpan.
+U J I  0 1
+Insert
+Menambah catatan menghasilkan
+baris baru pada tabel notes.
+U J I  0 2
+Read
+Daftar Notes sesuai isi kolom title dan
+content.
+U J I  0 3
+Delete
+Konfirmasi Ya menghilangkan baris
+dari daftar dan database.
+i Periksa waktu createdAt
+Nilai ini adalah Unix timestamp dalam milidetik. Angka besar yang muncul pada kolom createdAt adalah wajar.
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 24
+09 TAHAP PRAKTIKUM / MIGRATION
+Tangani perubahan skema dengan benar
+Jika struktur tabel diubah setelah database dipakai, Room perlu strategi migrasi yang cocok agar tidak
+terjadi crash saat membuka database.
+ERROR 01 · SCHEMA IDENTITY
+Room cannot verify the data integrity.
+Looks like you’ve changed schema but forgot to update the version number.
+Skema database yang ada tidak sesuai dengan identitas skema yang diharapkan. Periksa perubahan Entity dan versi
+database.
+ERROR 02 · MISSING MIGRATION
+A migration from 1 to 2 was required but not found.
+Versi database telah dinaikkan, tetapi Room belum diberi jalur migrasi untuk perubahan tersebut.
+16 Migrasi versi 1 → 2 tanpa kehilangan data
+Contoh pengayaan: tambahkan kolom isPinned pada tabel notes.
+TUJUAN
+Mencontohkan perubahan skema dari versi 1 ke 2 dengan
+tetap mempertahankan catatan yang sudah tersimpan.
+PERHATIKAN
+Tambahkan properti isPinned , naikkan version  menjadi
+2, lalu daftarkan migrasi 1 ke 2.
+! Penting sebelum mengubah versi
+Tambahkan import ColumnInfo dan properti isPinned ke parameter NoteEntity. Pastikan parameter createdAt
+diakhiri koma sebelum isPinned, lalu ubah version = 2 pada @Database dan daftarkan MIGRATION_1_2 pada
+databaseBuilder.
+data/entity/NoteEntity.kt · properti tambahan KOTLIN
+// Tambahkan pada parameter data class NoteEntity:
+@ColumnInfo(defaultValue = "0")
+val isPinned: Boolean = false
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 25
+✓ Uji migrasi dengan data asli
+Jalankan versi 1 dan simpan catatan, lalu instal build dengan versi 2. Pastikan catatan lama tetap ada dan kolom
+baru memiliki nilai default 0.
+17 Reset database (khusus data
+latihan)
+Lakukan hanya bila data lama memang boleh hilang.
+TUJUAN
+Mengetahui opsi reset database ketika data lama hanya
+digunakan sebagai latihan.
+PERHATIKAN
+fallbackToDestructiveMigration()  berpotensi
+menghapus data: jangan gunakan untuk aplikasi dengan
+data penting.
+! Jangan gunakan reset untuk data penting
+Destructive migration dapat menghapus tabel atau data ketika migrasi diperlukan tidak tersedia. Uninstall aplikasi
+atau Clear Storage juga menghapus data lokal.
+data/AppDatabase.kt · migrasi 1 ke 2 KOTLIN
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+val MIGRATION_1_2 = object : Migration(1, 2) {
+override fun migrate(db: SupportSQLiteDatabase) {
+db.execSQL(
+"ALTER TABLE notes " +
+"ADD COLUMN isPinned INTEGER NOT NULL DEFAULT 0"
+)
+}
+}
+Room.databaseBuilder(...) · sebelum build() KOTLIN
+.addMigrations(MIGRATION_1_2)
+AppDatabase.kt · opsi reset khusus praktikum KOTLIN
+Room.databaseBuilder(
+context.applicationContext,
+AppDatabase::class.java,
+"app_database"
+)
+.fallbackToDestructiveMigration()
+.build()
+JTI / PCR • ANDROID DEVELOPMENT 12 / ROOM DATABASE
+MODUL PRAKTIKUM • KOTLIN + ROOM 26
