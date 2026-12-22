@@ -15,34 +15,58 @@ class PanduanJurnalFragment : Fragment() {
 
     private val jurnalList = listOf(
         PanduanItemModel(
-            "Efektivitas Pupuk Organik Cair",
-            "Studi pengaruh pemberian POC limbah rumah tangga terhadap pertumbuhan tanaman cabai rawit.",
-            "Jurnal Pertanian Tropika",
-            "https://www.kompas.com/homey/read/2021/04/18/143500276/cara-membuat-pupuk-organik-cair-dari-sampah-dapur"
+            "Jurnal Agroekotek View (ULM)",
+            "Penelitian ilmiah mengenai efektivitas pengomposan sampah organik.",
+            "Agroekotek View ULM",
+            "https://ppjp.ulm.ac.id/journals/index.php/agv/article/view/5091"
         ),
         PanduanItemModel(
-            "Analisis Kualitas Kompos Sampah Kota",
-            "Perbandingan kandungan unsur hara makro pada metode komposter Takakura dan Aerob.",
-            "Jurnal Sain Lingkungan",
-            "https://sains.kompas.com/read/2022/02/21/140000723/cara-memilah-sampah-organik-dan-anorganik-di-rumah"
+            "Pemanfaatan Daun Sebagai Kompos (UMSU)",
+            "Jurnal Pengabdian Prodikmas UMSU tentang aplikasi kompos daun untuk tanaman bawang merah.",
+            "Prodikmas UMSU",
+            "https://jurnal.umsu.ac.id/index.php/prodikmas/article/download/5746/4906"
         ),
         PanduanItemModel(
-            "Mikroorganisme Lokal (MOL) Tape",
-            "Pemanfaatan MOL singkong sebagai aktivator alami dalam percepatan dekomposisi sampah.",
-            "Jurnal Bioteknologi Pertanian",
-            "https://www.kompas.com/edu/read/2022/03/15/150000171/cara-membuat-kompos-dari-sampah-dapur"
+            "Pengelolaan Sampah Dapur Menjadi Kompos",
+            "Jurnal Kreativitas Cendekia UNKHAIR mengenai program pengabdian masyarakat.",
+            "UNKHAIR Journal",
+            "https://ejournal.unkhair.ac.id/index.php/jkc/article/download/9131/5320"
         ),
         PanduanItemModel(
-            "Dampak Pengomposan terhadap TPST",
-            "Evaluasi penurunan volume sampah organik di Tempat Pembuangan Akhir melalui program mandiri.",
-            "Jurnal Teknik Lingkungan",
-            "https://nasional.tempo.co/read/1563212/manfaat-pupuk-kompos-untuk-tanaman-dan-lingkungan"
+            "Pelatihan Kompos Takakura Berbasis Video",
+            "Jurnal Abdimas Galuh UNIGAL tentang efektivitas modul edukasi video komposter.",
+            "Abdimas Galuh",
+            "https://jurnal.unigal.ac.id/abdimasgaluh/article/download/4088/3298"
         ),
         PanduanItemModel(
-            "Ekonomi Sirkular Pengelolaan Sampah",
-            "Analisis nilai ekonomis pengolahan sampah organik menjadi kompos bernilai jual tinggi.",
-            "Jurnal Ekonomi Pertanian",
-            "https://www.kompas.com/skola/read/2021/07/06/120000369/zero-waste-pengertian-tujuan-manfaat-dan-cara-penerapannya"
+            "Kajian Pengelolaan Sampah Rumah Tangga (UGM)",
+            "Dokumen tesis dan skripsi UGM tentang strategi pengelolaan sampah organik.",
+            "ETD UGM Repository",
+            "https://etd.repository.ugm.ac.id/home/detail_pencarian_downloadfiles/598049"
+        ),
+        PanduanItemModel(
+            "Dokumen Kompos dan Media 3D (UMK)",
+            "Karya ilmiah UMK tentang media edukasi visual pembuatan kompos.",
+            "UMK Repository",
+            "https://eprints.umk.ac.id/13138/2/BAB%20I.pdf"
+        ),
+        PanduanItemModel(
+            "Buku Panduan Kompos Organik Bahasa Indonesia",
+            "Dokumen panduan komprehensif pengomposan organik rumah tangga.",
+            "IGES Japan",
+            "https://www.iges.or.jp/en/publication_documents/pub/data/id/4922/Kompos_Organik_Bahasa.pdf"
+        ),
+        PanduanItemModel(
+            "Laporan Pengolahan Limbah Dapur (UPN Jatim)",
+            "Karya ilmiah KKN UPN Jatim mengenai konversi sisa makanan menjadi kompos.",
+            "UPN Jatim Repository",
+            "https://repository.upnjatim.ac.id/44002/2/bab%20i%20Laporan%20Kelompok.pdf"
+        ),
+        PanduanItemModel(
+            "Modul Pembuatan Kompos Sampah Organik (UNAIR)",
+            "Modul perkuliahan resmi Universitas Airlangga mengenai teknik komposter.",
+            "UNAIR MyAmoora",
+            "https://myamoora.unair.ac.id/mod/resource/view.php?id=7380"
         )
     )
 

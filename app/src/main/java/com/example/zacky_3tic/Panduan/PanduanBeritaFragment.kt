@@ -15,34 +15,64 @@ class PanduanBeritaFragment : Fragment() {
 
     private val beritaList = listOf(
         PanduanItemModel(
-            "Gerakan Zero Waste di Perkotaan",
-            "Warga perumahan sukses mengolah 1 ton sampah organik per bulan menjadi pupuk kompos.",
-            "Kompas.com",
-            "https://www.kompas.com/skola/read/2021/07/06/120000369/zero-waste-pengertian-tujuan-manfaat-dan-cara-penerapannya"
+            "Cara Membuat Kompos Sendiri di Rumah dengan Mudah",
+            "Panduan komprehensif mengolah sampah organik rumah tangga menjadi pupuk berkualitas.",
+            "Halodoc",
+            "https://www.halodoc.com/artikel/cara-membuat-kompos-sendiri-di-rumah-dengan-mudah-dan-murah"
         ),
         PanduanItemModel(
-            "Inovasi Komposter Rumah Tangga",
-            "Alat komposter otomatis tanpa bau kini jadi tren di kalangan ibu rumah tangga.",
-            "Detik News",
-            "https://m.detik.com/properti/tips-dan-panduan/d-6910103/cara-membuat-pupuk-kompos-dari-sampah-organik-rumah-tangga"
+            "Cara Buat Kompos Organik dari Limbah Dapur",
+            "Langkah praktis mengolah limbah dapur organik tanpa menimbulkan bau tak sedap.",
+            "Halodoc",
+            "https://www.halodoc.com/artikel/cara-buat-kompos-organik-mudah-dari-limbah-rumah-tangga"
         ),
         PanduanItemModel(
-            "Pentingnya Memilah Sampah dari Rumah",
-            "Pemerintah galakkan edukasi pemilahan sampah organik dan anorganik sejak dini.",
-            "Kompas Sains",
-            "https://sains.kompas.com/read/2022/02/21/140000723/cara-memilah-sampah-organik-dan-anorganik-di-rumah"
+            "Cara Membuat Kompos Sederhana & Cepat",
+            "Teknik pematangan kompos cepat untuk skala pemula di lingkungan rumah.",
+            "Halodoc",
+            "https://www.halodoc.com/artikel/cara-membuat-kompos-sederhana-dan-cepat-di-rumah"
         ),
         PanduanItemModel(
-            "Kompos untuk Ketahanan Pangan Keluarga",
-            "Memanfaatkan pupuk organik buatan sendiri untuk menanam sayuran hidroponik dan tabulampot.",
-            "Tempo.co",
-            "https://nasional.tempo.co/read/1563212/manfaat-pupuk-kompos-untuk-tanaman-dan-lingkungan"
+            "Panduan Lengkap Cara Membuat Kompos",
+            "Ulasan cara membuat kompos dengan peralatan sederhana yang ada di rumah.",
+            "Liputan6",
+            "https://www.liputan6.com/hot/read/6303004/cara-membuat-kompos"
         ),
         PanduanItemModel(
-            "Edukasi Pengolahan Sampah Organik",
-            "Anak muda kembangkan pelatihan pengomposan mandiri gratis untuk warga sekitar.",
-            "Kompas Edukasi",
-            "https://www.kompas.com/edu/read/2022/03/15/150000171/cara-membuat-kompos-dari-sampah-dapur"
+            "Cara Buat Kompos (Takakura & Vermikompos)",
+            "Mengenal metode Takakura dan vermikompos untuk pengolahan sampah rumah tangga.",
+            "Liputan6",
+            "https://www.liputan6.com/hot/read/8307355/cara-buat-kompos-di-rumah"
+        ),
+        PanduanItemModel(
+            "Olah Sampah Dapur Jadi Kompos",
+            "Tutorial DIY mengolah sisa makanan menjadi nutrisi terbaik untuk tanaman.",
+            "IDN Times",
+            "https://www.idntimes.com/life/diy/cara-membuat-kompos-c1c2-01-5jrb6-b7718n"
+        ),
+        PanduanItemModel(
+            "Cara Membuat Kompos Daun Tanpa Cincang",
+            "12 langkah mudah mengolah sampah daun kering menjadi kompos gembur.",
+            "Merdeka.com",
+            "https://www.merdeka.com/trending/read/8342824/cara-membuat-kompos-daun-tanpa-perlu-dicacah-praktikkan-12-langkah-ini-di-rumah"
+        ),
+        PanduanItemModel(
+            "Tutorial Mudah Membuat Pupuk Kompos Organik",
+            "Edukasi praktis pembuatan pupuk organik untuk menjaga kesuburan tanah.",
+            "Detik Jabar",
+            "https://www.detik.com/jabar/berita/d-8490908/tutorial-mudah-membuat-pupuk-kompos-organik"
+        ),
+        PanduanItemModel(
+            "Sampah Dapur Jangan Dibuang",
+            "Himbauan edukatif memanfaatkan sisa dapur menjadi pupuk tanaman.",
+            "Antara News",
+            "https://www.antaranews.com/berita/5784805/sampah-dapur-jangan-dibuang-ini-cara-membuat-pupuk-kompos"
+        ),
+        PanduanItemModel(
+            "Panduan Operasional Pengomposan Kota Bandung",
+            "Dokumen manual operasional pengomposan resmi dalam format PDF.",
+            "IGES Manual",
+            "https://www.iges.or.jp/en/publication_documents/pub/training/id/10749/Bandung_compost_manual_bahasa.pdf"
         )
     )
 

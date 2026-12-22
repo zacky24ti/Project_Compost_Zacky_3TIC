@@ -70,10 +70,11 @@
                 android:background="#D4EDDA"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
+                android:text="● Sedang Diproses"
                 android:textColor="#155724"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                tools:text="● Sedang Berjalan" />
+                tools:text="● Sedang Diproses" />
         </LinearLayout>
 
         <!-- Progress Section -->
@@ -100,21 +101,23 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvCompostDays"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Aktif"
+                    android:text="Hari 0 / 30"
                     android:textColor="#16833B"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Progress Bar -->
+            <!-- Progress Bar (Dinamis Berdasarkan Perawatan) -->
             <ProgressBar
+                android:id="@+id/progressCompost"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
                 android:layout_height="8dp"
                 android:layout_marginTop="8dp"
-                android:progress="35"
+                android:progress="0"
                 android:progressDrawable="@android:drawable/progress_horizontal" />
 
             <LinearLayout
@@ -133,9 +136,10 @@
                     tools:text="Mulai: 05/10/2025" />
 
                 <TextView
+                    android:id="@+id/tvCompostStage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tahap Fermentasi"
+                    android:text="Baru Dibuat (0%)"
                     android:textColor="#666666"
                     android:textSize="11sp" />
             </LinearLayout>

@@ -11,6 +11,7 @@ import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
 import com.example.zacky_3tic.R
 import com.example.zacky_3tic.databinding.ActivityFaqBinding
+import com.google.android.material.tabs.TabLayout
 
 class FaqActivity : AppCompatActivity() {
 
@@ -35,12 +36,34 @@ class FaqActivity : AppCompatActivity() {
             setDisplayHomeAsUpEnabled(true)
         }
 
-        // Setup Spring Physics Accordion Toggle for FAQ cards
+        // Setup TabLayout Categories
+        binding.tabLayoutFaq.addTab(binding.tabLayoutFaq.newTab().setText("Info Kompos"))
+        binding.tabLayoutFaq.addTab(binding.tabLayoutFaq.newTab().setText("Panduan Aplikasi COMPOST"))
+
+        binding.tabLayoutFaq.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab?) {
+                if (tab?.position == 0) {
+                    binding.layoutFaqKompos.visibility = View.VISIBLE
+                    binding.layoutFaqAplikasi.visibility = View.GONE
+                } else {
+                    binding.layoutFaqKompos.visibility = View.GONE
+                    binding.layoutFaqAplikasi.visibility = View.VISIBLE
+                }
+            }
+            override fun onTabUnselected(tab: TabLayout.Tab?) {}
+            override fun onTabReselected(tab: TabLayout.Tab?) {}
+        })
+
+        // Setup Spring Physics Accordion Toggle for Info Kompos cards
         setupFaqSpringToggle(binding.cardFaq1, binding.tvAnswer1, binding.ivArrow1)
         setupFaqSpringToggle(binding.cardFaq2, binding.tvAnswer2, binding.ivArrow2)
         setupFaqSpringToggle(binding.cardFaq3, binding.tvAnswer3, binding.ivArrow3)
-        setupFaqSpringToggle(binding.cardFaq4, binding.tvAnswer4, binding.ivArrow4)
-        setupFaqSpringToggle(binding.cardFaq5, binding.tvAnswer5, binding.ivArrow5)
+
+        // Setup Spring Physics Accordion Toggle for App Guide cards
+        setupFaqSpringToggle(binding.cardAppFaq1, binding.tvAppAnswer1, binding.ivAppArrow1)
+        setupFaqSpringToggle(binding.cardAppFaq2, binding.tvAppAnswer2, binding.ivAppArrow2)
+        setupFaqSpringToggle(binding.cardAppFaq3, binding.tvAppAnswer3, binding.ivAppArrow3)
+        setupFaqSpringToggle(binding.cardAppFaq4, binding.tvAppAnswer4, binding.ivAppArrow4)
     }
 
     private fun setupFaqSpringToggle(card: View, answer: View, arrow: android.widget.ImageView) {

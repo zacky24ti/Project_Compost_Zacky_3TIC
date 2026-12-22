@@ -122,21 +122,23 @@
                                 android:textSize="14sp" />
 
                             <TextView
+                                android:id="@+id/tvMonitoringDays"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/spacegrostekbold"
-                                android:text="Hari 12 / 45 hari"
+                                android:text="Hari 0 / 30"
                                 android:textColor="#16833B"
                                 android:textSize="14sp" />
                         </LinearLayout>
 
-                        <!-- Progress Bar -->
+                        <!-- Progress Bar (Dinamis Berdasarkan Perawatan) -->
                         <ProgressBar
+                            android:id="@+id/progressMonitoring"
                             style="?android:attr/progressBarStyleHorizontal"
                             android:layout_width="match_parent"
                             android:layout_height="8dp"
                             android:layout_marginTop="8dp"
-                            android:progress="27"
+                            android:progress="0"
                             android:progressDrawable="@android:drawable/progress_horizontal" />
 
                         <LinearLayout
@@ -146,19 +148,21 @@
                             android:orientation="horizontal">
 
                             <TextView
+                                android:id="@+id/tvMonitoringStage"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:fontFamily="@font/spacegrostekregular"
-                                android:text="Tahap Awal (Mesofilik)"
+                                android:text="Baru Dibuat"
                                 android:textColor="#666666"
                                 android:textSize="12sp" />
 
                             <TextView
+                                android:id="@+id/tvMonitoringPercent"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/spacegrostekbold"
-                                android:text="27%"
+                                android:text="0%"
                                 android:textColor="#666666"
                                 android:textSize="12sp" />
                         </LinearLayout>

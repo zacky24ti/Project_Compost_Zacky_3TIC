@@ -19,11 +19,14 @@ import androidx.core.view.MenuHost
 import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.zacky_3tic.LoginActivity
 import com.example.zacky_3tic.R
+import com.example.zacky_3tic.data.AppDatabase
 import com.example.zacky_3tic.databinding.FragmentProfilBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import kotlinx.coroutines.launch
 
 class ProfilFragment : Fragment() {
 
@@ -143,6 +146,40 @@ class ProfilFragment : Fragment() {
                     dialog.dismiss()
                 }
                 .show()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (_binding != null) {
+            calculateProfileSummary()
+        }
+    }
+
+    private fun calculateProfileSummary() {
+        val db = AppDatabase.getInstance(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val allComposts = db.compostDao().getAllCompost()
+            val completedList = allComposts.filter { it.status.equals("Selesai", ignoreCase = true) }
+            val completedCount = completedList.size
+
+            var totalKgProcessed = 0.0
+            for (c in completedList) {
+                totalKgProcessed += parseKg(c.jumlahBahan)
+            }
+
+            binding.tvKomposSelesaiBatch.text = "$completedCount Batch"
+            val totalKgStr = if (totalKgProcessed % 1.0 == 0.0) totalKgProcessed.toInt().toString() else totalKgProcessed.toString()
+            binding.tvSampahTerolahKg.text = "$totalKgStr kg"
+        }
+    }
+
+    private fun parseKg(jumlahStr: String): Double {
+        return try {
+            val numeric = jumlahStr.replace("kg", "").trim()
+            numeric.toDouble()
+        } catch (e: Exception) {
+            0.0
         }
     }
 

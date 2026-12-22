@@ -51,279 +51,426 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/spacegrostekbold"
-                android:text="Frequently Ask Questions"
+                android:text="Frequently Asked Questions"
                 android:textColor="#1B3B2B"
-                android:textSize="26sp" />
+                android:textSize="22sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="12dp"
                 android:fontFamily="@font/spacegrostekregular"
-                android:text="Ketuk pada pertanyaan untuk melihat jawaban selengkapnya."
+                android:text="Ketuk pada pertanyaan untuk melihat penjelasan lengkap."
                 android:textColor="#66706B"
-                android:textSize="14sp" />
+                android:textSize="13sp" />
 
-            <!-- FAQ Item 1 -->
+            <!-- Rounded Card Container untuk TabLayout FAQ -->
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardFaq1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:backgroundTint="#FFFFFF"
-                android:clickable="true"
-                android:focusable="true"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="#E8F5E9"
                 app:cardCornerRadius="18dp"
-                app:cardElevation="3dp"
+                app:cardElevation="2dp"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#81C784">
-                <LinearLayout
+                app:strokeColor="#C8E6C9">
+
+                <com.google.android.material.tabs.TabLayout
+                    android:id="@+id/tabLayoutFaq"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="#E8F5E9"
+                    app:tabSelectedTextColor="#16833B"
+                    app:tabIndicatorColor="#16833B"
+                    app:tabIndicatorHeight="3dp"
+                    app:tabTextColor="#666666"
+                    app:tabRippleColor="#C8E6C9" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- TAB 1: FAQ INFO KOMPOS -->
+            <LinearLayout
+                android:id="@+id/layoutFaqKompos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <!-- FAQ Item 1 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardFaq1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="#FFFFFF"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:strokeWidth="1.5dp"
+                    app:strokeColor="#81C784">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-                        <TextView
-                            android:layout_width="0dp"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/spacegrostekbold"
-                            android:text="Bagaimana cara mengatasi kompos yang berbau busuk?"
-                            android:textColor="#16833B"
-                            android:textSize="15sp" />
-                        <ImageView
-                            android:id="@+id/ivArrow1"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            app:srcCompat="@android:drawable/arrow_down_float"
-                            app:tint="#16833B"
-                            android:contentDescription="Expand Arrow" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/spacegrostekbold"
+                                android:text="Bagaimana cara mengatasi kompos yang berbau busuk?"
+                                android:textColor="#16833B"
+                                android:textSize="15sp" />
+                            <ImageView
+                                android:id="@+id/ivArrow1"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                app:srcCompat="@android:drawable/arrow_down_float"
+                                app:tint="#16833B"
+                                android:contentDescription="Expand Arrow" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvAnswer1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/spacegrostekregular"
+                            android:visibility="gone"
+                            android:text="Bau busuk menandakan kompos terlalu basah atau kekurangan unsur karbon. Tambahkan bahan cokelat seperti daun kering, sekam, atau kardus cincang, lalu aduk rata untuk meningkatkan sirkulasi oksigen."
+                            android:textColor="#555555"
+                            android:textSize="13sp" />
                     </LinearLayout>
-                    <TextView
-                        android:id="@+id/tvAnswer1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:fontFamily="@font/spacegrostekregular"
-                        android:visibility="gone"
-                        android:text="Bau busuk menandakan kompos terlalu basah atau kekurangan unsur karbon. Tambahkan bahan cokelat seperti daun kering, sekam, atau kardus cincang, lalu aduk rata untuk meningkatkan sirkulasi oksigen."
-                        android:textColor="#555555"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                </com.google.android.material.card.MaterialCardView>
 
-            <!-- FAQ Item 2 -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardFaq2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:backgroundTint="#FFFFFF"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="1.5dp"
-                app:strokeColor="#81C784">
-                <LinearLayout
+                <!-- FAQ Item 2 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardFaq2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="#FFFFFF"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:strokeWidth="1.5dp"
+                    app:strokeColor="#81C784">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-                        <TextView
-                            android:layout_width="0dp"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/spacegrostekbold"
-                            android:text="Berapa lama waktu ideal pematangan kompos?"
-                            android:textColor="#16833B"
-                            android:textSize="15sp" />
-                        <ImageView
-                            android:id="@+id/ivArrow2"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            app:srcCompat="@android:drawable/arrow_down_float"
-                            app:tint="#16833B"
-                            android:contentDescription="Expand Arrow" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/spacegrostekbold"
+                                android:text="Berapa lama waktu ideal pematangan kompos?"
+                                android:textColor="#16833B"
+                                android:textSize="15sp" />
+                            <ImageView
+                                android:id="@+id/ivArrow2"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                app:srcCompat="@android:drawable/arrow_down_float"
+                                app:tint="#16833B"
+                                android:contentDescription="Expand Arrow" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvAnswer2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/spacegrostekregular"
+                            android:visibility="gone"
+                            android:text="Waktu pematangan rata-rata berkisar antara 30 hingga 45 hari, tergantung pada jenis bahan organik yang digunakan serta seberapa rutin Anda melakukan pengadukan."
+                            android:textColor="#555555"
+                            android:textSize="13sp" />
                     </LinearLayout>
-                    <TextView
-                        android:id="@+id/tvAnswer2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:fontFamily="@font/spacegrostekregular"
-                        android:visibility="gone"
-                        android:text="Waktu pematangan rata-rata berkisar antara 30 hingga 45 hari, tergantung pada jenis bahan organik yang digunakan serta seberapa rutin Anda melakukan pengadukan."
-                        android:textColor="#555555"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                </com.google.android.material.card.MaterialCardView>
 
-            <!-- FAQ Item 3 -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardFaq3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:backgroundTint="#FFFFFF"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="1.5dp"
-                app:strokeColor="#81C784">
-                <LinearLayout
+                <!-- FAQ Item 3 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardFaq3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="#FFFFFF"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:strokeWidth="1.5dp"
+                    app:strokeColor="#81C784">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-                        <TextView
-                            android:layout_width="0dp"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/spacegrostekbold"
-                            android:text="Bahan apa saja yang dilarang dimasukkan ke komposter?"
-                            android:textColor="#16833B"
-                            android:textSize="15sp" />
-                        <ImageView
-                            android:id="@+id/ivArrow3"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            app:srcCompat="@android:drawable/arrow_down_float"
-                            app:tint="#16833B"
-                            android:contentDescription="Expand Arrow" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/spacegrostekbold"
+                                android:text="Bahan apa saja yang dilarang dimasukkan ke komposter?"
+                                android:textColor="#16833B"
+                                android:textSize="15sp" />
+                            <ImageView
+                                android:id="@+id/ivArrow3"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                app:srcCompat="@android:drawable/arrow_down_float"
+                                app:tint="#16833B"
+                                android:contentDescription="Expand Arrow" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvAnswer3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/spacegrostekregular"
+                            android:visibility="gone"
+                            android:text="Hindari sisa daging, tulang, minyak/lemak berlebih, kotoran hewan peliharaan karnivora (anjing/kucing), serta bahan plastik atau logam karena dapat memicu hama dan mengganggu bakteri pengurai."
+                            android:textColor="#555555"
+                            android:textSize="13sp" />
                     </LinearLayout>
-                    <TextView
-                        android:id="@+id/tvAnswer3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:fontFamily="@font/spacegrostekregular"
-                        android:visibility="gone"
-                        android:text="Hindari sisa daging, tulang, minyak/lemak berlebih, kotoran hewan peliharaan karnivora (anjing/kucing), serta bahan plastik atau logam karena dapat memicu hama dan mengganggu bakteri pengurai."
-                        android:textColor="#555555"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                </com.google.android.material.card.MaterialCardView>
 
-            <!-- FAQ Item 4 -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardFaq4"
+            </LinearLayout>
+
+            <!-- TAB 2: PANDUAN APLIKASI COMPOST -->
+            <LinearLayout
+                android:id="@+id/layoutFaqAplikasi"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:backgroundTint="#FFFFFF"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="1.5dp"
-                app:strokeColor="#81C784">
-                <LinearLayout
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- App FAQ Item 1 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardAppFaq1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="#FFFFFF"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:strokeWidth="1.5dp"
+                    app:strokeColor="#81C784">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-                        <TextView
-                            android:layout_width="0dp"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/spacegrostekbold"
-                            android:text="Bagaimana ciri-ciri kompos yang sudah siap dipanen?"
-                            android:textColor="#16833B"
-                            android:textSize="15sp" />
-                        <ImageView
-                            android:id="@+id/ivArrow4"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            app:srcCompat="@android:drawable/arrow_down_float"
-                            app:tint="#16833B"
-                            android:contentDescription="Expand Arrow" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/spacegrostekbold"
+                                android:text="Bagaimana cara membuat proyek kompos baru?"
+                                android:textColor="#16833B"
+                                android:textSize="15sp" />
+                            <ImageView
+                                android:id="@+id/ivAppArrow1"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                app:srcCompat="@android:drawable/arrow_down_float"
+                                app:tint="#16833B"
+                                android:contentDescription="Expand Arrow" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvAppAnswer1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/spacegrostekregular"
+                            android:visibility="gone"
+                            android:text="Tekan tombol (+) di pojok kanan bawah halaman Home. Isi nama kompos, pilih tanggal, bahan utama, perkiraan berat kg, dan foto dari galeri HP Anda, lalu tekan tombol 'Mulai Kompos'."
+                            android:textColor="#555555"
+                            android:textSize="13sp" />
                     </LinearLayout>
-                    <TextView
-                        android:id="@+id/tvAnswer4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:fontFamily="@font/spacegrostekregular"
-                        android:visibility="gone"
-                        android:text="Kompos yang matang memiliki warna hitam atau cokelat gelap, bertekstur gembur menyerupai tanah, dan beraroma harum khas tanah hutan atau humus, bukan berbau busuk."
-                        android:textColor="#555555"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                </com.google.android.material.card.MaterialCardView>
 
-            <!-- FAQ Item 5 -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardFaq5"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:backgroundTint="#FFFFFF"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="1.5dp"
-                app:strokeColor="#81C784">
-                <LinearLayout
+                <!-- App FAQ Item 2 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardAppFaq2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="#FFFFFF"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:strokeWidth="1.5dp"
+                    app:strokeColor="#81C784">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-                        <TextView
-                            android:layout_width="0dp"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/spacegrostekbold"
-                            android:text="Apakah wadah kompos harus selalu ditutup rapat?"
-                            android:textColor="#16833B"
-                            android:textSize="15sp" />
-                        <ImageView
-                            android:id="@+id/ivArrow5"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            app:srcCompat="@android:drawable/arrow_down_float"
-                            app:tint="#16833B"
-                            android:contentDescription="Expand Arrow" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/spacegrostekbold"
+                                android:text="Bagaimana cara mencatat perawatan harian di Monitoring?"
+                                android:textColor="#16833B"
+                                android:textSize="15sp" />
+                            <ImageView
+                                android:id="@+id/ivAppArrow2"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                app:srcCompat="@android:drawable/arrow_down_float"
+                                app:tint="#16833B"
+                                android:contentDescription="Expand Arrow" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvAppAnswer2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/spacegrostekregular"
+                            android:visibility="gone"
+                            android:text="Buka kartu kompos aktif di Home, centang item perawatan berkala yang telah dilakukan, tuliskan catatan kondisi hari ini pada kolom Catatan Perawatan, lalu tekan 'Simpan Perawatan'."
+                            android:textColor="#555555"
+                            android:textSize="13sp" />
                     </LinearLayout>
-                    <TextView
-                        android:id="@+id/tvAnswer5"
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- App FAQ Item 3 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardAppFaq3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="#FFFFFF"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:strokeWidth="1.5dp"
+                    app:strokeColor="#81C784">
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:fontFamily="@font/spacegrostekregular"
-                        android:visibility="gone"
-                        android:text="Tidak harus rapat kedap udara, karena mikroorganisme pengurai membutuhkan oksigen (aerob). Pastikan wadah memiliki lubang sirkulasi udara kecil di bagian penutup atau dinding wadah."
-                        android:textColor="#555555"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                        android:orientation="vertical"
+                        android:padding="18dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/spacegrostekbold"
+                                android:text="Bagaimana cara menggunakan Kalkulator Yield Kompos?"
+                                android:textColor="#16833B"
+                                android:textSize="15sp" />
+                            <ImageView
+                                android:id="@+id/ivAppArrow3"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                app:srcCompat="@android:drawable/arrow_down_float"
+                                app:tint="#16833B"
+                                android:contentDescription="Expand Arrow" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvAppAnswer3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/spacegrostekregular"
+                            android:visibility="gone"
+                            android:text="Di halaman Home, scroll ke section Kalkulator Kompos Cerdas, masukkan jumlah kg sampah organik basah Anda, pilih bahan utama, lalu tekan 'Hitung Estimasi Sekarang'."
+                            android:textColor="#555555"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- App FAQ Item 4 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardAppFaq4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="#FFFFFF"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:strokeWidth="1.5dp"
+                    app:strokeColor="#81C784">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/spacegrostekbold"
+                                android:text="Bagaimana cara mengganti foto profil akun?"
+                                android:textColor="#16833B"
+                                android:textSize="15sp" />
+                            <ImageView
+                                android:id="@+id/ivAppArrow4"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                app:srcCompat="@android:drawable/arrow_down_float"
+                                app:tint="#16833B"
+                                android:contentDescription="Expand Arrow" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvAppAnswer4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/spacegrostekregular"
+                            android:visibility="gone"
+                            android:text="Buka tab Profil, ketuk menu 'Edit Profil' atau ketuk foto avatar lingkaran di bagian atas untuk memilih foto baru dari galeri HP Anda."
+                            android:textColor="#555555"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

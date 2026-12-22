@@ -182,21 +182,23 @@
                         </LinearLayout>
 
                         <TextView
+                            android:id="@+id/tvKomposSelesaiBatch"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:fontFamily="@font/spacegrostekbold"
-                            android:text="3 Batch"
+                            android:text="0 Batch"
                             android:textColor="#1B3B2B"
-                            android:textSize="19sp" />
+                            android:textSize="20sp" />
 
-                        <ProgressBar
-                            style="?android:attr/progressBarStyleHorizontal"
-                            android:layout_width="match_parent"
-                            android:layout_height="6dp"
-                            android:layout_marginTop="12dp"
-                            android:progress="80"
-                            android:progressDrawable="@android:drawable/progress_horizontal" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/spacegrostekregular"
+                            android:text="Telah Dipanen"
+                            android:textColor="#16833B"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -244,21 +246,23 @@
                         </LinearLayout>
 
                         <TextView
+                            android:id="@+id/tvSampahTerolahKg"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:fontFamily="@font/spacegrostekbold"
-                            android:text="10.5 kg"
+                            android:text="0 kg"
                             android:textColor="#1B3B2B"
-                            android:textSize="19sp" />
+                            android:textSize="20sp" />
 
-                        <ProgressBar
-                            style="?android:attr/progressBarStyleHorizontal"
-                            android:layout_width="match_parent"
-                            android:layout_height="6dp"
-                            android:layout_marginTop="12dp"
-                            android:progress="70"
-                            android:progressDrawable="@android:drawable/progress_horizontal" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/spacegrostekregular"
+                            android:text="Total Daur Ulang"
+                            android:textColor="#16833B"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

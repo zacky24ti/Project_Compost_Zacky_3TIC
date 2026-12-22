@@ -2,6 +2,7 @@ package com.example.zacky_3tic.data.api
 
 import com.example.zacky_3tic.data.model.CompostCreateRequest
 import com.example.zacky_3tic.data.model.CompostModel
+import com.example.zacky_3tic.data.model.PerawatanCreateRequest
 import com.example.zacky_3tic.data.model.PerawatanModel
 import retrofit2.Response
 import retrofit2.http.Body
@@ -16,7 +17,7 @@ import retrofit2.http.Query
 interface CompostApiService {
 
     // --- COMPOST ENDPOINTS ---
-    @Headers("Accept-Profile: mobile")
+    @Headers("Accept-Profile: mobile", "Content-Profile: mobile")
     @GET("compost")
     suspend fun getComposts(
         @Header("apikey") apiKey: String,
@@ -25,7 +26,7 @@ interface CompostApiService {
         @Query("order") order: String = "id.desc"
     ): List<CompostModel>
 
-    @Headers("Content-Profile: mobile")
+    @Headers("Accept-Profile: mobile", "Content-Profile: mobile")
     @POST("compost")
     suspend fun addCompost(
         @Header("apikey") apiKey: String,
@@ -33,25 +34,25 @@ interface CompostApiService {
         @Body body: CompostCreateRequest
     ): Response<Unit>
 
-    @Headers("Content-Profile: mobile")
+    @Headers("Accept-Profile: mobile", "Content-Profile: mobile")
     @PATCH("compost")
     suspend fun editCompost(
         @Header("apikey") apiKey: String,
         @Header("Authorization") auth: String,
-        @Query("id") idFilter: String,
+        @Query("nama_kompos") namaFilter: String,
         @Body body: Map<String, String>
     ): Response<Unit>
 
-    @Headers("Content-Profile: mobile")
+    @Headers("Accept-Profile: mobile", "Content-Profile: mobile")
     @DELETE("compost")
     suspend fun deleteCompost(
         @Header("apikey") apiKey: String,
         @Header("Authorization") auth: String,
-        @Query("id") idFilter: String
+        @Query("nama_kompos") namaFilter: String
     ): Response<Unit>
 
     // --- PERAWATAN ENDPOINTS ---
-    @Headers("Accept-Profile: mobile")
+    @Headers("Accept-Profile: mobile", "Content-Profile: mobile")
     @GET("perawatan")
     suspend fun getPerawatan(
         @Header("apikey") apiKey: String,
@@ -61,19 +62,19 @@ interface CompostApiService {
         @Query("order") order: String = "id.desc"
     ): List<PerawatanModel>
 
-    @Headers("Content-Profile: mobile")
+    @Headers("Accept-Profile: mobile", "Content-Profile: mobile")
     @POST("perawatan")
     suspend fun addPerawatan(
         @Header("apikey") apiKey: String,
         @Header("Authorization") auth: String,
-        @Body body: PerawatanModel
+        @Body body: PerawatanCreateRequest
     ): Response<Unit>
 
-    @Headers("Content-Profile: mobile")
+    @Headers("Accept-Profile: mobile", "Content-Profile: mobile")
     @DELETE("perawatan")
     suspend fun deletePerawatan(
         @Header("apikey") apiKey: String,
         @Header("Authorization") auth: String,
-        @Query("id") idFilter: String
+        @Query("catatan") catatanFilter: String
     ): Response<Unit>
 }

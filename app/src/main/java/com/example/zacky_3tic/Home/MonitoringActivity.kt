@@ -21,7 +21,7 @@ import com.example.zacky_3tic.data.AppDatabase
 import com.example.zacky_3tic.data.api.RetrofitClient
 import com.example.zacky_3tic.data.entity.CompostEntity
 import com.example.zacky_3tic.data.entity.PerawatanEntity
-import com.example.zacky_3tic.data.model.PerawatanModel
+import com.example.zacky_3tic.data.model.PerawatanCreateRequest
 import com.example.zacky_3tic.databinding.ActivityMonitoringBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -150,6 +150,7 @@ class MonitoringActivity : AppCompatActivity() {
             binding.btnSimpanPerawatan.isEnabled = false
 
             lifecycleScope.launch {
+                var isLocalSaved = false
                 try {
                     // 1. Simpan ke Room Database Lokal
                     val log = PerawatanEntity(
@@ -160,50 +161,79 @@ class MonitoringActivity : AppCompatActivity() {
                         kondisiKompos = kondisiFormatted
                     )
                     db.perawatanDao().insertPerawatan(log)
+                    isLocalSaved = true
+                } catch (e: Exception) {
+                    Toast.makeText(applicationContext, "Gagal menyimpan lokal: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+                }
 
+                if (isLocalSaved) {
                     // 2. Kirim ke Supabase via Retrofit REST API
-                    val perawatanModel = PerawatanModel(
-                        compostId = compost.id,
-                        tanggalPerawatan = todayStr,
-                        catatan = catatan,
-                        kondisiKompos = kondisiFormatted,
-                        tindakan = tindakanFormatted
-                    )
-                    
-                    val response = withContext(Dispatchers.IO) {
-                        RetrofitClient.service.addPerawatan(
-                            RetrofitClient.API_KEY,
-                            "Bearer ${RetrofitClient.API_KEY}",
-                            perawatanModel
+                    try {
+                        val perawatanRequest = PerawatanCreateRequest(
+                            compostId = compost.id,
+                            tanggalPerawatan = todayStr,
+                            catatan = catatan,
+                            kondisiKompos = kondisiFormatted,
+                            tindakan = tindakanFormatted
                         )
-                    }
+                        
+                        val response = withContext(Dispatchers.IO) {
+                            RetrofitClient.service.addPerawatan(
+                                RetrofitClient.API_KEY,
+                                "Bearer ${RetrofitClient.API_KEY}",
+                                perawatanRequest
+                            )
+                        }
 
-                    if (response.isSuccessful) {
-                        Toast.makeText(applicationContext, "Perawatan berhasil disimpan ke Lokal & Supabase!", Toast.LENGTH_SHORT).show()
-                    } else {
-                        val errorBody = response.errorBody()?.string() ?: "Unknown error"
-                        Log.e("SupabasePerawatan", "Error ${response.code()}: $errorBody")
-                        Toast.makeText(applicationContext, "Lokal tersimpan, Cloud error (${response.code()})", Toast.LENGTH_SHORT).show()
+                        if (response.isSuccessful) {
+                            Toast.makeText(applicationContext, "Perawatan berhasil disimpan ke Lokal & Supabase!", Toast.LENGTH_SHORT).show()
+                        } else {
+                            val errorBody = response.errorBody()?.string() ?: ""
+                            Log.e("SupabasePerawatan", "Error ${response.code()}: $errorBody")
+                            Toast.makeText(applicationContext, "Lokal tersimpan (Cloud error: ${response.code()})", Toast.LENGTH_SHORT).show()
+                        }
+                    } catch (netEx: Exception) {
+                        Log.e("SupabasePerawatan", "Network exception: ${netEx.message}", netEx)
+                        Toast.makeText(applicationContext, "Lokal tersimpan (Koneksi cloud terputus)", Toast.LENGTH_SHORT).show()
                     }
 
                     // 3. Kembali ke halaman sebelumnya
                     finish()
-                } catch (e: Exception) {
+                } else {
                     binding.btnSimpanPerawatan.isEnabled = true
-                    Log.e("SupabasePerawatan", "Exception: ${e.message}", e)
-                    Toast.makeText(applicationContext, "Gagal menyimpan: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
                 }
             }
         }
 
-        // Tombol Tandai Selesai (Mengubah status menjadi "Selesai" di Room Database)
+        // Tombol Tandai Selesai (Mengubah status menjadi "Selesai" di Room Database & Supabase Cloud)
         binding.btnTandaiSelesai.setOnClickListener {
             val compostToUpdate = currentCompost
             if (compostToUpdate != null) {
                 lifecycleScope.launch {
+                    // 1. Update status di Room Database Lokal
                     val updatedCompost = compostToUpdate.copy(status = "Selesai")
                     db.compostDao().insertCompost(updatedCompost)
-                    Toast.makeText(applicationContext, "Proyek '${compostToUpdate.namaKompos}' berhasil ditandai Selesai!", Toast.LENGTH_SHORT).show()
+
+                    // 2. Update status di Supabase Cloud via PATCH
+                    try {
+                        val patchBody = mapOf("status" to "Selesai")
+                        val response = withContext(Dispatchers.IO) {
+                            RetrofitClient.service.editCompost(
+                                RetrofitClient.API_KEY,
+                                "Bearer ${RetrofitClient.API_KEY}",
+                                "eq.${compostToUpdate.namaKompos}",
+                                patchBody
+                            )
+                        }
+                        if (response.isSuccessful) {
+                            Toast.makeText(applicationContext, "Proyek '${compostToUpdate.namaKompos}' ditandai Selesai di Lokal & Cloud!", Toast.LENGTH_SHORT).show()
+                        } else {
+                            Toast.makeText(applicationContext, "Ditandai Selesai di lokal!", Toast.LENGTH_SHORT).show()
+                        }
+                    } catch (e: Exception) {
+                        Toast.makeText(applicationContext, "Ditandai Selesai di lokal!", Toast.LENGTH_SHORT).show()
+                    }
+
                     finish()
                 }
             } else {
@@ -223,15 +253,34 @@ class MonitoringActivity : AppCompatActivity() {
 
     private fun deletePerawatanLog(log: PerawatanEntity) {
         lifecycleScope.launch {
-            db.perawatanDao().deletePerawatan(log)
-            currentCompost?.let { loadPerawatanLogs(it.id) }
-            Toast.makeText(applicationContext, "Catatan perawatan dihapus", Toast.LENGTH_SHORT).show()
+            try {
+                // 1. Hapus dari Room Database Lokal
+                db.perawatanDao().deletePerawatan(log)
+
+                // 2. Hapus dari Supabase Cloud berdasarkan catatan yang sama
+                withContext(Dispatchers.IO) {
+                    try {
+                        RetrofitClient.service.deletePerawatan(
+                            RetrofitClient.API_KEY,
+                            "Bearer ${RetrofitClient.API_KEY}",
+                            "eq.${log.catatan}"
+                        )
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+
+                currentCompost?.let { loadPerawatanLogs(it.id) }
+                Toast.makeText(applicationContext, "Catatan perawatan dihapus dari Lokal & Supabase!", Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                Toast.makeText(applicationContext, "Gagal menghapus catatan: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
     private fun updateCompostPhoto(newUri: String) {
         val compost = currentCompost ?: return
-        Toast.makeText(this, "Mengganti foto proyek...", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Mengganti foto proyek di Cloud...", Toast.LENGTH_SHORT).show()
 
         lifecycleScope.launch {
             try {
@@ -241,19 +290,19 @@ class MonitoringActivity : AppCompatActivity() {
                 currentCompost = updatedCompost
                 displayCompostDetails(updatedCompost)
 
-                // 2. Update di Supabase Cloud menggunakan PATCH
+                // 2. Update di Supabase Cloud menggunakan PATCH berdasarkan nama_kompos (eq.namaKompos)
                 val patchBody = mapOf("foto_uri" to newUri)
                 val response = withContext(Dispatchers.IO) {
                     RetrofitClient.service.editCompost(
                         RetrofitClient.API_KEY,
                         "Bearer ${RetrofitClient.API_KEY}",
-                        "eq.${compost.id}",
+                        "eq.${compost.namaKompos}",
                         patchBody
                     )
                 }
 
                 if (response.isSuccessful) {
-                    Toast.makeText(applicationContext, "Foto berhasil diperbarui di Lokal & Cloud Supabase!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(applicationContext, "Foto berhasil diperbarui di Lokal & Supabase Cloud!", Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(applicationContext, "Foto lokal diperbarui, Cloud gagal: ${response.code()}", Toast.LENGTH_SHORT).show()
                 }
@@ -278,7 +327,7 @@ class MonitoringActivity : AppCompatActivity() {
                 .centerCrop()
                 .into(binding.imgMonitoringFoto)
 
-            // Klik gambar untuk preview full-screen dengan Popup Entrance & Exit Animation
+            // Klik gambar untuk preview full-screen
             binding.imgMonitoringFoto.setOnClickListener {
                 val dialogView = layoutInflater.inflate(R.layout.dialog_image_preview, null)
                 val imgPreview = dialogView.findViewById<ImageView>(R.id.imgFullPreview)
@@ -303,7 +352,16 @@ class MonitoringActivity : AppCompatActivity() {
             pickImageLauncher.launch("image/*")
         }
 
-        // Hitung estimasi selesai berdasarkan jenis bahan
+        // Hitung target hari & progress bar dinamis berdasarkan perawatan
+        val targetDays = when {
+            compost.jenisBahan.contains("Testing Express", ignoreCase = true) -> 1
+            compost.jenisBahan.contains("Sisa sayuran", ignoreCase = true) -> 25
+            compost.jenisBahan.contains("Daun kering", ignoreCase = true) -> 50
+            compost.jenisBahan.contains("Sisa makanan", ignoreCase = true) -> 35
+            compost.jenisBahan.contains("Kotoran hewan", ignoreCase = true) -> 45
+            else -> 30
+        }
+
         val estimasiText = when {
             compost.jenisBahan.contains("Testing Express", ignoreCase = true) -> "Express (Siap Panen Selesai)"
             compost.jenisBahan.contains("Sisa sayuran", ignoreCase = true) -> "± 25 Hari Lagi (Selesai)"
@@ -313,6 +371,29 @@ class MonitoringActivity : AppCompatActivity() {
             else -> "± 30 Hari Lagi (Selesai)"
         }
         binding.tvMonitoringEstimasi.text = estimasiText
+
+        // Hitung progress dinamis dari Room Database (0% untuk kompos baru)
+        lifecycleScope.launch {
+            val careCount = db.perawatanDao().getPerawatanByCompostId(compost.id).size
+            val currentDays = (careCount * 3).coerceAtMost(targetDays)
+            val percent = if (compost.status.equals("Selesai", ignoreCase = true)) 100
+                          else if (targetDays == 1 && careCount > 0) 100
+                          else if (careCount == 0) 0
+                          else ((currentDays.toDouble() / targetDays) * 100).toInt().coerceAtMost(100)
+
+            val stageStr = when {
+                percent == 100 -> "Siap Panen (100%)"
+                percent == 0 -> "Baru Dibuat (0%)"
+                percent < 30 -> "Tahap Awal Mesofilik ($percent%)"
+                percent < 70 -> "Tahap Aktif Termofilik ($percent%)"
+                else -> "Tahap Pematangan ($percent%)"
+            }
+
+            binding.progressMonitoring.progress = percent
+            binding.tvMonitoringDays.text = "Hari $currentDays / $targetDays hari"
+            binding.tvMonitoringStage.text = stageStr
+            binding.tvMonitoringPercent.text = "$percent%"
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {

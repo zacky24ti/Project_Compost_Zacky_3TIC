@@ -57,7 +57,7 @@
                 android:fontFamily="@font/spacegrostekbold"
                 android:text="Selamat Datang, Budi"
                 android:textColor="#0B2B16"
-                android:textSize="32sp"
+                android:textSize="25sp"
                 android:lineSpacingExtra="-4dp" />
 
             <TextView
@@ -154,7 +154,7 @@
                 android:layout_marginTop="28dp"
                 android:layout_marginBottom="12dp"
                 android:fontFamily="@font/spacegrostekbold"
-                android:text="MENU UTAMA · NAVIGASI"
+                android:text="MENU UTAMA"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="12sp"
                 android:letterSpacing="0.16" />
@@ -330,7 +330,7 @@
                 android:layout_marginTop="28dp"
                 android:layout_marginBottom="12dp"
                 android:fontFamily="@font/spacegrostekbold"
-                android:text="KALKULATOR · YIELD ESTIMATION"
+                android:text="YIELD ESTIMATION"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="12sp"
                 android:letterSpacing="0.16" />
@@ -503,7 +503,7 @@
                 android:layout_marginTop="28dp"
                 android:layout_marginBottom="8dp"
                 android:fontFamily="@font/spacegrostekbold"
-                android:text="DAFTAR KOMPOS ANDA · AKTIF"
+                android:text="DAFTAR KOMPOS AKTIF ANDA"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="12sp"
                 android:letterSpacing="0.16" />

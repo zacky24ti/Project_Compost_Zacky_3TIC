@@ -15,14 +15,20 @@ import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.zacky_3tic.R
 import com.example.zacky_3tic.Tutorial.TutorialMessageActivity
 import com.example.zacky_3tic.data.AppDatabase
+import com.example.zacky_3tic.data.api.RetrofitClient
 import com.example.zacky_3tic.data.entity.CompostEntity
 import com.example.zacky_3tic.databinding.FragmentRiwayatBinding
 import com.google.android.material.chip.Chip
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class RiwayatFragment : Fragment() {
 
@@ -79,6 +85,26 @@ class RiwayatFragment : Fragment() {
 
         binding.listRiwayatItems.layoutManager = LinearLayoutManager(requireContext())
         binding.listRiwayatItems.adapter = adapter
+
+        // ItemTouchHelper untuk Gesture Swipe-to-Delete ke Kiri
+        val itemTouchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
+            override fun onMove(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder, target: RecyclerView.ViewHolder): Boolean = false
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
+                val pos = viewHolder.bindingAdapterPosition
+                if (pos in displayedList.indices) {
+                    val itemToDelete = displayedList[pos]
+                    MaterialAlertDialogBuilder(requireContext())
+                        .setTitle("Hapus Proyek Kompos")
+                        .setMessage("Yakin ingin menghapus '${itemToDelete.namaKompos}' dari riwayat dan cloud?")
+                        .setPositiveButton("Ya") { _, _ -> deleteCompost(itemToDelete) }
+                        .setNegativeButton("Batal") { _, _ -> adapter.notifyItemChanged(pos) }
+                        .setOnCancelListener { adapter.notifyItemChanged(pos) }
+                        .show()
+                }
+            }
+        })
+        itemTouchHelper.attachToRecyclerView(binding.listRiwayatItems)
 
         // ChipGroup Filter Listener dengan Smooth Layout & Staggered Animation
         binding.chipGroupFilter.setOnCheckedStateChangeListener { group, checkedIds ->
@@ -150,9 +176,28 @@ class RiwayatFragment : Fragment() {
 
     private fun deleteCompost(compost: CompostEntity) {
         viewLifecycleOwner.lifecycleScope.launch {
-            db.compostDao().deleteCompost(compost)
-            fetchCompostData()
-            Toast.makeText(requireContext(), "Kompos berhasil dihapus dari riwayat", Toast.LENGTH_SHORT).show()
+            try {
+                // 1. Hapus dari Room Database Lokal
+                db.compostDao().deleteCompost(compost)
+
+                // 2. Hapus dari Supabase Cloud berdasarkan nama_kompos yang cocok (eq.namaKompos)
+                withContext(Dispatchers.IO) {
+                    try {
+                        RetrofitClient.service.deleteCompost(
+                            RetrofitClient.API_KEY,
+                            "Bearer ${RetrofitClient.API_KEY}",
+                            "eq.${compost.namaKompos}"
+                        )
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+
+                fetchCompostData()
+                Toast.makeText(requireContext(), "Kompos '${compost.namaKompos}' berhasil dihapus!", Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Gagal menghapus kompos: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
